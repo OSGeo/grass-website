@@ -4,7 +4,6 @@
 
 .panel-title {
     font-size: 28px;
-
 }
 
 .panel-title a {
@@ -101,7 +100,7 @@
     line-height: 40px;
 }
 
-.timeline .panel>.panel-heading .icon {
+.timeline .panel > .panel-heading .icon {
     position: absolute;
     left: -4px;
     top: -14px;
@@ -117,14 +116,14 @@
     border: 0;
 }
 
-.timeline .panel-default>.panel-heading {
+.timeline .panel-default > .panel-heading {
     font-family: $gs-grass-font;
     border: 0;
     background: none;
     font-weight: 400;
 }
 
-.timeline .panel-default>.panel-heading+.panel-collapse>.panel-body {
+.timeline .panel-default > .panel-heading + .panel-collapse > .panel-body {
     border-top: 0;
     padding-top: 0;
     border-bottom: 0;

@@ -9,7 +9,7 @@
 .btn-download {
     background-color: $gs-primary-color;
     border: solid 1px $gs-primary-color;
-    padding: .75rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     /* Larger padding for the button */
     font-size: 1rem;
     /* Larger font size */
@@ -31,7 +31,7 @@
 .btn-support {
     background-color: $gs-support-color;
     border: solid 1px $gs-support-color;
-    padding: .75rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     font-size: 1rem;
     color: $gs-white-color;
     align-items: center;
@@ -50,7 +50,7 @@
 .btn-outline-support {
     background-color: $gs-white-base-color;
     border: solid 1px $gs-support-color;
-    padding: .75rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     /* Larger padding for the button */
     font-size: 1rem;
     /* Larger font size */
@@ -72,7 +72,7 @@
 .btn-outline-white {
     background-color: none;
     border: solid 1px $gs-white-color;
-    padding: .75rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     font-size: 1rem;
     /* Larger font size */
     color: $gs-white-color;

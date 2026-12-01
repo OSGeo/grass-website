@@ -1,24 +1,24 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    "customManagers:githubActionsVersions",
-    "customManagers:dockerfileVersions",
-    "helpers:pinGitHubActionDigests",
-    ":enablePreCommit"
-  ],
-  "packageRules": [
-    {
-      "description": "Group all Hugo version bumps (CI pin, docker image tags, devcontainer feature) into one PR so dev and CI cannot drift",
-      "matchPackageNames": ["gohugoio/hugo", "ghcr.io/gohugoio/hugo"],
-      "groupName": "hugo"
-    },
-    {
-      "description": "The create-upload-suggestions action is maintained in the main repo and deliberately tracked at @main; do not pin it",
-      "matchPackageNames": ["OSGeo/grass"],
-      "matchUpdateTypes": ["pinDigest"],
-      "matchDatasources": ["github-digest"],
-      "enabled": false
-    }
-  ]
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:recommended",
+        "customManagers:githubActionsVersions",
+        "customManagers:dockerfileVersions",
+        "helpers:pinGitHubActionDigests",
+        ":enablePreCommit"
+    ],
+    "packageRules": [
+        {
+            "description": "Group all Hugo version bumps (CI pin, docker image tags, devcontainer feature) into one PR so dev and CI cannot drift",
+            "matchPackageNames": ["gohugoio/hugo", "ghcr.io/gohugoio/hugo"],
+            "groupName": "hugo"
+        },
+        {
+            "description": "The create-upload-suggestions action is maintained in the main repo and deliberately tracked at @main; do not pin it",
+            "matchPackageNames": ["OSGeo/grass"],
+            "matchUpdateTypes": ["pinDigest"],
+            "matchDatasources": ["github-digest"],
+            "enabled": false
+        }
+    ]
 }

@@ -46,12 +46,12 @@ blockquote {
 
     &::before {
         position: absolute;
-        content: '';
+        content: "";
         height: 8px;
         width: 8px;
         border-radius: 50%;
         background: $gs-primary-color;
-        opacity: .3;
+        opacity: 0.3;
         left: 0;
         top: 18px;
     }

@@ -29,7 +29,7 @@ p,
 .gis {
     font-family: $gs-grass-font--light;
     font-weight: 200;
-    margin-left: -.25rem;
+    margin-left: -0.25rem;
 }
 
 .grass-icon {
@@ -55,16 +55,16 @@ h2 {
     font-size: 2rem;
     text-transform: capitalize;
     line-height: 1.4;
-    margin: .64em 0 .64em;
+    margin: 0.64em 0 0.64em;
 }
 
 h3 {
     color: $gs-primary-color;
     font-size: 1.25rem;
     font-weight: 600;
-    letter-spacing: -.01em;
+    letter-spacing: -0.01em;
     line-height: 1.5;
-    margin: 1.6em 0 .8em;
+    margin: 1.6em 0 0.8em;
 }
 
 h4 {
@@ -102,7 +102,7 @@ h6 {
 }
 
 .releases li {
-    padding: .5rem;
+    padding: 0.5rem;
 }
 
 .releases li a {
