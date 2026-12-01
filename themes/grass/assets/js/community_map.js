@@ -49,7 +49,7 @@ if (!window.ol) {
             closer.blur();
         }
 
-        closer.onclick = function () {
+        closer.onclick = () => {
             removePopup();
             return false;
         };
@@ -124,7 +124,7 @@ if (!window.ol) {
             }
         }
 
-        map.on("click", function (evt) {
+        map.on("click", (evt) => {
             removePopup(); // reset any previously highlighted feature first
             const feature = map.forEachFeatureAtPixel(evt.pixel, (f) => f);
             if (!feature) return;
@@ -134,19 +134,17 @@ if (!window.ol) {
             overlay.setPosition(evt.coordinate);
         });
 
-        document
-            .querySelectorAll("button[name='layers']")
-            .forEach(function (button) {
-                button.addEventListener("click", function () {
-                    removePopup();
-                    vecturl = "/geojson/" + button.value + ".geojson";
-                    vectorLayer.setSource(
-                        new ol.source.Vector({
-                            url: vecturl,
-                            format: new ol.format.GeoJSON(),
-                        }),
-                    );
-                });
+        document.querySelectorAll("button[name='layers']").forEach((button) => {
+            button.addEventListener("click", () => {
+                removePopup();
+                vecturl = "/geojson/" + button.value + ".geojson";
+                vectorLayer.setSource(
+                    new ol.source.Vector({
+                        url: vecturl,
+                        format: new ol.format.GeoJSON(),
+                    }),
+                );
             });
+        });
     }
 }

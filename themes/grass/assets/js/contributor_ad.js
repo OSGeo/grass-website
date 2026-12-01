@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
     const header = `
    __________  ___   __________ 
   / ____/ __ \\/   | / ___/ ___/  

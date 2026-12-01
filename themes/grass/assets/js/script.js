@@ -1,18 +1,18 @@
 // GRASS website behaviors (vanilla JS, no jQuery).
 // Bundled with contributor_ad.js into bundle.js and loaded at the end of <body>,
 // so the DOM above is already parsed when this runs.
-(function () {
+(() => {
     "use strict";
 
     // Wrap the last word of the brand text in a styled span.
-    document.querySelectorAll(".navbar-brand span").forEach(function (el) {
+    document.querySelectorAll(".navbar-brand span").forEach((el) => {
         var words = el.textContent.trim().split(" ");
         var last = words.pop();
         if (last === undefined) return;
         el.textContent = "";
         if (words.length > 0) {
             el.appendChild(document.createTextNode(words.join(" ") + " "));
-            var span = document.createElement("span");
+            const span = document.createElement("span");
             span.className = "gis";
             span.textContent = last;
             el.appendChild(span);
@@ -27,7 +27,7 @@
         if (!header) return;
         var headerHeight = header.offsetHeight;
         if (!headerHeight) return;
-        document.querySelectorAll(".mt-95").forEach(function (el) {
+        document.querySelectorAll(".mt-95").forEach((el) => {
             el.style.marginTop = headerHeight + "px";
         });
     }
@@ -35,7 +35,7 @@
     window.addEventListener("resize", adjustHeroOffset);
 
     // Tag internal vs external links; open external links in a new tab.
-    document.querySelectorAll("a").forEach(function (a) {
+    document.querySelectorAll("a").forEach((a) => {
         if (location.hostname === a.hostname || !a.hostname.length) {
             a.classList.add("int");
         } else {
@@ -46,20 +46,20 @@
     });
 
     // Apply background images declared via data-background.
-    document.querySelectorAll("[data-background]").forEach(function (el) {
+    document.querySelectorAll("[data-background]").forEach((el) => {
         el.style.backgroundImage =
             "url(" + el.getAttribute("data-background") + ")";
     });
 
     // Gallery "View more"/"View less" toggle for items beyond the sixth.
-    document.querySelectorAll(".gallery-toggler").forEach(function (toggler) {
-        toggler.addEventListener("click", function (e) {
+    document.querySelectorAll(".gallery-toggler").forEach((toggler) => {
+        toggler.addEventListener("click", (e) => {
             e.preventDefault();
             var gallery = toggler.parentNode.querySelector(".gallery");
             if (gallery) {
                 gallery
                     .querySelectorAll("div:nth-child(n+7)")
-                    .forEach(function (item) {
+                    .forEach((item) => {
                         var hidden =
                             item.style.display === "none" ||
                             getComputedStyle(item).display === "none";
@@ -76,7 +76,7 @@
     // Download page: detect the OS and select the matching tab (Bootstrap 5 Tab API).
     var downloadTab = document.getElementById("downloadTab");
     if (downloadTab) {
-        var osMap = {
+        const osMap = {
             Windows: {
                 text: "Download for Windows",
                 os: "windows",
@@ -115,8 +115,8 @@
         // Bootstrap 5 switches the tab itself; react after it is shown.
         downloadTab
             .querySelectorAll('a[data-bs-toggle="tab"]')
-            .forEach(function (tabLink) {
-                tabLink.addEventListener("shown.bs.tab", function (e) {
+            .forEach((tabLink) => {
+                tabLink.addEventListener("shown.bs.tab", (e) => {
                     var os = e.target.textContent.trim();
                     updateDownloadButton(os);
                     if (
@@ -133,7 +133,7 @@
             var os;
             var hash = window.location.hash;
             if (hash) {
-                var tabByHash = downloadTab.querySelector(
+                const tabByHash = downloadTab.querySelector(
                     'a[href="' + hash + '"]',
                 );
                 os = tabByHash ? tabByHash.textContent.trim() : detectOS();
@@ -142,7 +142,7 @@
             }
             var cfg = osMap[os];
             if (cfg && window.bootstrap) {
-                var tabEl = downloadTab.querySelector(
+                const tabEl = downloadTab.querySelector(
                     'a[href="' + cfg.hash + '"]',
                 );
                 if (tabEl) bootstrap.Tab.getOrCreateInstance(tabEl).show();

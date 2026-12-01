@@ -109,6 +109,7 @@
 
     &::after {
         content: "\f019";
+        // biome-ignore lint/a11y/useGenericFontNames: icon font, a generic family would show the wrong glyph
         font-family: "Font Awesome 7 Free";
         font-weight: 900;
         position: absolute;

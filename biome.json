@@ -28,5 +28,17 @@
     },
     "assist": {
         "enabled": true
-    }
+    },
+    "overrides": [
+        {
+            "includes": ["themes/grass/assets/js/**"],
+            "linter": {
+                "rules": {
+                    "suspicious": {
+                        "noRedundantUseStrict": "off"
+                    }
+                }
+            }
+        }
+    ]
 }
