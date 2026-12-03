@@ -1,25 +1,16 @@
-<div class="card mb-1-5 ">
-<h4 class="mt-20 tind"><i class="ms ms-vector ms-fw"></i> Vector <a href="/grass{{- hugo.Data.grass.current_version_nodots -}}/manuals/vector.html" target="_blank">(v.*)</a></h4>
-</div>
+{{- $manuals := printf "/grass%s/manuals/" hugo.Data.grass.current_version_nodots -}}
+{{- $links := slice
+  (dict "name" "Vector" "icon" "fa-draw-polygon" "page" "vector" "prefix" "v.*")
+  (dict "name" "Raster" "icon" "fa-table-cells" "page" "raster" "prefix" "r.*")
+  (dict "name" "Imagery" "icon" "fa-satellite" "page" "imagery" "prefix" "i.*")
+  (dict "name" "Raster 3D" "icon" "fa-cube" "page" "raster3d" "prefix" "r3.*")
+  (dict "name" "Database" "icon" "fa-database" "page" "database" "prefix" "db.*")
+  (dict "name" "Temporal" "icon" "fa-clock" "page" "temporal" "prefix" "t.*")
+  (dict "name" "Display" "icon" "fa-map" "page" "display" "prefix" "d.*")
+  (dict "name" "General" "icon" "fa-gear" "page" "general" "prefix" "g.*")
+-}}
+{{- range $links }}
 <div class="card mb-1-5">
-<h4 class="mt-20 tind"><i class="ms ms-raster ms-fw"></i> Raster <a href="/grass{{- hugo.Data.grass.current_version_nodots -}}/manuals/raster.html" target="_blank"> (r.*)</a></h4>
+<h4 class="mt-20 tind"><i class="fa-solid {{ .icon }} fa-fw" aria-hidden="true"></i> {{ .name }} <a href="{{ $manuals }}{{ .page }}.html" target="_blank">({{ .prefix }})</a></h4>
 </div>
-<div class="card mb-1-5">
-<h4 class="mt-20 tind"><i class="ms ms-img-o ms-fw"></i> Imagery <a href="/grass{{- hugo.Data.grass.current_version_nodots -}}/manuals/imagery.html" target="_blank">(i.*)</a></h4>
-</div>
-<div class="card mb-1-5">
-<h4 class="mt-20 tind"><i class="ms ms-data-cube-o ms-fw"></i> Raster 3d <a href="/grass{{- hugo.Data.grass.current_version_nodots -}}/manuals/raster3d.html" target="_blank">(r3.*)</a></h4>
-</div>
-<div class="card mb-1-5">
-<h4 class="mt-20 tind"><i class="ms ms-database-o ms-fw"></i> Database <a href="/grass{{- hugo.Data.grass.current_version_nodots -}}/manuals/database.html" target="_blank">(db.*)</a></h4>
-</div>
-<div class="card mb-1-5">
-<h4 class="mt-20 tind"><i class="fa fa-clock fa-fw"></i> Temporal <a href="/grass{{- hugo.Data.grass.current_version_nodots -}}/manuals/temporal.html" target="_blank">(t.*)</a></h4>
-</div>
-<div class="card mb-1-5">
-<h4 class="mt-20 tind"><i class="ms ms-map-rolled-o ms-fw"></i> Display <a href="/grass{{- hugo.Data.grass.current_version_nodots -}}/manuals/display.html" target="_blank">(d.*)</a></h4>
-</div>
-<div class="card mb-1-5">
-<h4 class="mt-20 tind"><i class="ms ms-process ms-fw"></i> General <a href="/grass{{- hugo.Data.grass.current_version_nodots -}}/manuals/general.html" target="_blank">(g.*)</a></h4>
-</div>
-</div>
+{{- end }}
