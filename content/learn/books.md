@@ -6,6 +6,14 @@ layout: "books"
 
 | | |
 |-------|--------|
+|![Cover of Geomorphometry: Concepts, Software, Applications, second edition](/images/gallery/books/book_reuter_2026_geomorphometry.jpg "Geomorphometry - 2nd edition") | **Geomorphometry in GRASS. In: H.I. Reuter, C.H. Grohmann, V. Lecours (Eds), Geomorphometry: Concepts, Software, Applications - 2<sup>nd</sup> edition**<br>*C.T. White, H. Mitasova, M. Neteler, A. Petrasova, J. Hofierka*, 2026.<br><small>ISBN: 978-0-443-33376-7, eBook ISBN: 978-0-443-33377-4<br>pp. 417-442, Developments in Soil Science 37, Elsevier.</small><br><a href="https://doi.org/10.1016/B978-0-44-333376-7.00023-9" target="_blank">Get the chapter</a> - <a href="https://github.com/geomorphometry/geomorphometrybook/tree/main/CH12" target="_blank">Chapter code and data</a> |
+
+
+<hr>
+
+
+| | |
+|-------|--------|
 |![alt text](/images/gallery/books/book_petrasova_2018_tangible.jpg "Tangible Landscape") | **Tangible Modeling with Open Source GIS - 2<sup>nd</sup> edition**<br>*A. Petrasova, B. Harmon, V. Petras, P. Tabrizian, H. Mitasova*, 2018.<br><small>ISBN: 978-3-319-89302-0, Softcover ISBN: 978-3-030-07735-8, eBook ISBN: 978-3-319-89303-7<br>202 pages, Springer International Publishing.</small><br><a href="https://doi.org/10.1007/978-3-319-89303-7" target="_blank">Get the book</a> |
 
 
