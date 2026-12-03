@@ -6,7 +6,23 @@
       <div class="col-lg-12">
       <div class="p-5 bg-white">
 	      <h1 class="page-title">{{ .Title }}</h1>
-	      <h6 class="page-title">{{ .Date.Format "Monday, January 2, 2006" }}</h6>
+	      {{ with .Params.event }}
+	        {{ $start := time .start }}
+	        {{ $end := time (.end | default .start) }}
+	        {{ $range := "" }}
+	        {{ if eq ($start.Format "2006-01-02") ($end.Format "2006-01-02") }}
+	          {{ $range = $start.Format "January 2, 2006" }}
+	        {{ else if eq ($start.Format "2006-01") ($end.Format "2006-01") }}
+	          {{ $range = printf "%s – %s" ($start.Format "January 2") ($end.Format "2, 2006") }}
+	        {{ else if eq $start.Year $end.Year }}
+	          {{ $range = printf "%s – %s" ($start.Format "January 2") ($end.Format "January 2, 2006") }}
+	        {{ else }}
+	          {{ $range = printf "%s – %s" ($start.Format "January 2, 2006") ($end.Format "January 2, 2006") }}
+	        {{ end }}
+	        <h6 class="page-title">{{ with $.Params.where }}{{ . }}, {{ end }}{{ $range }}</h6>
+	      {{ else }}
+	        {{ with .Date }}{{ if not .IsZero }}<h6 class="page-title">{{ .Format "Monday, January 2, 2006" }}</h6>{{ end }}{{ end }}
+	      {{ end }}
 	      {{ .Content }}
         </div>
       </div>
