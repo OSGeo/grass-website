@@ -1,7 +1,11 @@
 .member {
     margin: 10px;
     text-align: center;
-    background: linear-gradient(to bottom, $gs-secondary-alt-color 10%, transparent 50%);
+    background: linear-gradient(
+        to bottom,
+        $gs-secondary-alt-color 10%,
+        transparent 50%
+    );
 }
 
 .member img {

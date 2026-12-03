@@ -39,13 +39,15 @@
 }
 
 .grass-bg-image {
-
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    background-image: linear-gradient(to bottom,
+    background-image:
+        linear-gradient(
+            to bottom,
             $gs-secondary-color--light 0%,
-            $gs-secondary-color--light 100%),
+            $gs-secondary-color--light 100%
+        ),
         $gs-grass-background-image;
 }
 
@@ -63,7 +65,7 @@
     margin-bottom: 9px;
 }
 
-.version li>a {
+.version li > a {
     margin-right: 7px;
 }
 

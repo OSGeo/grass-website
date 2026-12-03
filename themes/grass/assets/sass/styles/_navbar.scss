@@ -33,7 +33,7 @@
         border-radius: 0.4;
         display: block;
         visibility: hidden;
-        transition: .3s ease;
+        transition: 0.3s ease;
         opacity: 0;
         -webkit-transform: translateY(20px);
         transform: translateY(20px);
@@ -56,7 +56,7 @@
     .dropdown-item {
         position: relative;
         color: $gs-grey-dark-color;
-        transition: .2s ease;
+        transition: 0.2s ease;
         font-family: $gs-grass-font;
 
         &:not(:last-child) {
@@ -73,7 +73,8 @@
 .nav-tabs .nav-link.active {
     color: $gs-primary-color;
     background-color: $gs-white-color;
-    border-color: $gs-grey-alt-color $gs-grey-alt-color $gs-white-color $gs-grey-alt-color;
+    border-color: $gs-grey-alt-color $gs-grey-alt-color $gs-white-color
+        $gs-grey-alt-color;
 }
 
 @include media-breakpoint-down(lg) {

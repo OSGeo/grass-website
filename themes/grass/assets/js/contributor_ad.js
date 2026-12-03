@@ -1,5 +1,5 @@
-document.addEventListener('DOMContentLoaded', function() {
-const header = `
+document.addEventListener("DOMContentLoaded", () => {
+    const header = `
    __________  ___   __________ 
   / ____/ __ \\/   | / ___/ ___/  
  / / __/ /_/ / /| | \\__ \\\\_  \\
@@ -8,7 +8,8 @@ const header = `
 
 `;
     console.log(header);
-    const message = "Curious about GRASS? Consider contributing or join our mentoring program!";
+    const message =
+        "Curious about GRASS? Consider contributing or join our mentoring program!";
     console.log(message);
     const link = "https://grass.osgeo.org/contribute/development/";
     console.log(link);

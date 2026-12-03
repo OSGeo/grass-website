@@ -49,6 +49,12 @@ repos:
         exclude: ^themes/.*\.xml$
       - id: destroyed-symlinks
       - id: detect-private-key
+  # Formats and lints the SCSS, JavaScript, and JSON files listed in biome.json.
+  - repo: https://github.com/biomejs/pre-commit
+    rev: v2.6.8
+    hooks:
+      - id: biome-check
+        files: \.(scss|js|json)$
   - repo: https://github.com/igorshubovych/markdownlint-cli
     rev: v0.49.1
     hooks:
