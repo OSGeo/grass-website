@@ -4,6 +4,7 @@
 
 .grass-download-button-group {
     display: inline-flex;
+    gap: 0.5rem;
 }
 
 .btn-download {
@@ -56,7 +57,7 @@
     /* Larger font size */
     color: $gs-support-color;
     /* White text color */
-    margin: 0rem 0rem 1rem 0.5rem;
+    margin: 0rem 0rem 1rem 0rem;
     align-items: center;
     gap: 0.5rem;
     display: inline-flex;
@@ -93,15 +94,13 @@
 }
 
 @include media-breakpoint-down(lg) {
+    // Stack the buttons and give each the full width on phones.
     .grass-download-button-group {
         display: grid;
     }
 
-    .btn-download {
-        display: inline;
-    }
-
-    .btn-outline-support {
-        display: inline;
+    .grass-download-button-group .btn {
+        width: 100%;
+        justify-content: center;
     }
 }
