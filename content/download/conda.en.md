@@ -9,7 +9,7 @@ build:
 
 ## GRASS with conda
 
-{{< support-button style="outline" text="Support GRASS" >}}
+{{< support-button style="outline" text="Support Us" >}}
 
 ## Installation
 

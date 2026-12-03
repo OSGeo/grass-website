@@ -1,5 +1,7 @@
 baseURL = "https://grass.osgeo.org/"
 theme = ["grass"]
+# No page links to the /categories/ or /tags/ listing pages.
+disableKinds = ["taxonomy", "term"]
 
 [params]
 siteName = "GRASS"

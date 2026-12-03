@@ -11,6 +11,17 @@ body {
     background-color: $gs-white-color;
 }
 
+// Keep embedded media inside its column on narrow screens.
+iframe,
+svg,
+video {
+    max-width: 100%;
+}
+
+svg {
+    height: auto;
+}
+
 main {
     display: block;
 }
