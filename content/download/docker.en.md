@@ -8,7 +8,7 @@ build:
 
 ## Docker Images
 
-{{< support-button style="outline" text="Support GRASS" >}}
+{{< support-button style="outline" text="Support Us" >}}
 
 ## Installation
 
