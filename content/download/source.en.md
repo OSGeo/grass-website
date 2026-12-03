@@ -8,7 +8,7 @@ build:
 
 ## Source Code
 
-{{< support-button style="outline" text="Support GRASS" >}}
+{{< support-button style="outline" text="Support Us" >}}
 
 ## Compile and install
 
