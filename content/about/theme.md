@@ -417,7 +417,7 @@ See @tbl-letters.
 
 ### Subtables
 
-<div id="tbl-panel">
+<div id="tbl-panel" class="table-responsive">
 
 <table>
 <colgroup>
@@ -972,7 +972,7 @@ graph G {
 
 <figure class=''>
 
-<svg width="768" height="480" viewbox="0.00 0.00 370.99 246.71" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="768" height="480" viewbox="0.00 0.00 370.99 246.71" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 242.71)">
 <title>G</title>
 <polygon fill="white" stroke="transparent" points="-4,4 -4,-242.71 366.99,-242.71 366.99,4 -4,4"></polygon>
