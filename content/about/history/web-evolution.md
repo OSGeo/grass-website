@@ -9,13 +9,13 @@ layout: "general"
 <div class="row mx-0">
   <div class="timeline mb-5">
   <div class="line text-muted"></div>
-    <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+    <div class="panel-group" id="accordion">
       <div class="panel panel-default">
-        <div class="panel-heading" role="tab" id="#">
+        <div class="panel-heading">
           <div class=" icon"> <i class="glyphicon glyphicon-one-fine-dot"><span class="visually-hidden">Expand/Collapse</i></div>
           <h4 class="panel-title"><a role="button" data-bs-toggle="collapse" href="#1997" aria-expanded="true" aria-controls="1997"><i class="fa-solid fa-chevron-right me-2" aria-hidden="true"></i>1997</a></h4>
         </div>
-        <div id="1997" class="panel-collapse collapse show" role="tabpanel" aria-labelledby="1997">
+        <div id="1997" class="panel-collapse collapse show">
         <div class="panel-body mb-4">	
  <div class="row">
  <div class="col-lg-6 col-sm-12">
@@ -38,11 +38,11 @@ layout: "general"
 
 <!-- Panel -->
 <div class="panel panel-default">
-        <div class="panel-heading" role="tab" id="#">
+        <div class="panel-heading">
           <div class=" icon"> <i class="glyphicon glyphicon-one-fine-dot"><span class="visually-hidden">Expand/Collapse</i></div>
           <h4 class="panel-title"><a role="button" data-bs-toggle="collapse" href="#1998" aria-expanded="true" aria-controls="1998"><i class="fa-solid fa-chevron-right me-2" aria-hidden="true"></i>1998</a></h4>
 </div>
-<div id="1998" class="panel-collapse collapse show" role="tabpanel" aria-labelledby="1998">
+<div id="1998" class="panel-collapse collapse show">
         <div class="panel-body mb-4">
  <div class="row">
  <div class="col-lg-6 col-sm-12">
@@ -64,11 +64,11 @@ layout: "general"
 
 <!-- Panel -->
 <div class="panel panel-default">
-        <div class="panel-heading" role="tab" id="#">
+        <div class="panel-heading">
           <div class=" icon"> <i class="glyphicon glyphicon-one-fine-dot"><span class="visually-hidden">Expand/Collapse</i></div>
           <h4 class="panel-title"><a role="button" data-bs-toggle="collapse" href="#1999" aria-expanded="true" aria-controls="1999"><i class="fa-solid fa-chevron-right me-2" aria-hidden="true"></i>1999</a></h4>
         </div>
-<div id="1999" class="panel-collapse collapse show" role="tabpanel" aria-labelledby="1999">
+<div id="1999" class="panel-collapse collapse show">
         <div class="panel-body mb-4">
  <div class="row mb-2">
  <div class="col-lg-6 col-sm-12">
@@ -105,11 +105,11 @@ layout: "general"
 
 <!-- Panel -->
 <div class="panel panel-default">
-        <div class="panel-heading" role="tab" id="#">
+        <div class="panel-heading">
           <div class=" icon"> <i class="glyphicon glyphicon-one-fine-dot"><span class="visually-hidden">Expand/Collapse</i></div>
           <h4 class="panel-title"><a role="button" data-bs-toggle="collapse" href="#2000" aria-expanded="true" aria-controls="2000"><i class="fa-solid fa-chevron-right me-2" aria-hidden="true"></i>2000</a></h4>
         </div>
-<div id="2000" class="panel-collapse collapse show" role="tabpanel" aria-labelledby="2000">
+<div id="2000" class="panel-collapse collapse show">
 <div class="panel-body mb-4">
  <div class="row">
  <div class="col-lg-6 col-sm-12">
@@ -147,11 +147,11 @@ layout: "general"
 
 <!-- Panel -->
 <div class="panel panel-default">
-        <div class="panel-heading" role="tab" id="#">
+        <div class="panel-heading">
           <div class=" icon"> <i class="glyphicon glyphicon-one-fine-dot"><span class="visually-hidden">Expand/Collapse</i></div>
           <h4 class="panel-title"><a role="button" data-bs-toggle="collapse" href="#2001" aria-expanded="true" aria-controls="2001"><i class="fa-solid fa-chevron-right me-2" aria-hidden="true"></i>2001</a></h4>
         </div>
-<div id="2001" class="panel-collapse collapse show" role="tabpanel" aria-labelledby="2001">
+<div id="2001" class="panel-collapse collapse show">
 <div class="panel-body mb-4">
  <div class="row">
  <div class="col-lg-6 col-sm-12">
@@ -189,11 +189,11 @@ layout: "general"
 
 <!-- Panel -->
 <div class="panel panel-default">
-        <div class="panel-heading" role="tab" id="#">
+        <div class="panel-heading">
           <div class=" icon"> <i class="glyphicon glyphicon-one-fine-dot"><span class="visually-hidden">Expand/Collapse</i></div>
           <h4 class="panel-title"><a role="button" data-bs-toggle="collapse" href="#2002" aria-expanded="true" aria-controls="2002"><i class="fa-solid fa-chevron-right me-2" aria-hidden="true"></i>2002</a></h4>
         </div>
-<div id="2002" class="panel-collapse collapse show" role="tabpanel" aria-labelledby="2002">
+<div id="2002" class="panel-collapse collapse show">
 <div class="panel-body mb-4">
  <div class="row">
  <div class="col-lg-6 col-sm-12">
@@ -231,11 +231,11 @@ layout: "general"
 
 <!-- Panel -->
 <div class="panel panel-default">
-        <div class="panel-heading" role="tab" id="#">
+        <div class="panel-heading">
           <div class=" icon"> <i class="glyphicon glyphicon-one-fine-dot"><span class="visually-hidden">Expand/Collapse</i></div>
           <h4 class="panel-title"><a role="button" data-bs-toggle="collapse" href="#2012" aria-expanded="true" aria-controls="2012"><i class="fa-solid fa-chevron-right me-2" aria-hidden="true"></i>2012</a></h4>
         </div>
-<div id="2012" class="panel-collapse collapse show" role="tabpanel" aria-labelledby="2012">
+<div id="2012" class="panel-collapse collapse show">
 <div class="panel-body mb-4">
  <div class="row">
  <div class="col-lg-6 col-sm-12">
@@ -272,11 +272,11 @@ layout: "general"
 
 <!-- Panel -->
 <div class="panel panel-default">
-        <div class="panel-heading" role="tab" id="#">
+        <div class="panel-heading">
           <div class=" icon"> <i class="glyphicon glyphicon-one-fine-dot"><span class="visually-hidden">Expand/Collapse</i></div>
           <h4 class="panel-title"><a role="button" data-bs-toggle="collapse" href="#2019" aria-expanded="true" aria-controls="2019"><i class="fa-solid fa-chevron-right me-2" aria-hidden="true"></i>2019</a></h4>
         </div>
-<div id="2019" class="panel-collapse collapse show" role="tabpanel" aria-labelledby="2019">
+<div id="2019" class="panel-collapse collapse show">
 <div class="panel-body mb-4">
  <div class="row">
  <div class="col-lg-6 col-sm-12">
@@ -299,11 +299,11 @@ layout: "general"
 
 <!-- Panel -->
 <div class="panel panel-default">
-        <div class="panel-heading" role="tab" id="#">
+        <div class="panel-heading">
           <div class=" icon"> <i class="glyphicon glyphicon-one-fine-dot"><span class="visually-hidden">Expand/Collapse</i></div>
           <h4 class="panel-title"><a role="button" data-bs-toggle="collapse" href="#2020" aria-expanded="true" aria-controls="2020"><i class="fa-solid fa-chevron-right me-2" aria-hidden="true"></i>2020</a></h4>
         </div>
-<div id="2020" class="panel-collapse collapse show" role="tabpanel" aria-labelledby="2020">
+<div id="2020" class="panel-collapse collapse show">
 <div class="panel-body mb-4">
  <div class="row">
  <div class="col-lg-6 col-sm-12">

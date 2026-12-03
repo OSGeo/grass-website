@@ -16,7 +16,7 @@
     border: 0;
     position: relative;
     z-index: 1;
-    transition: .2s ease;
+    transition: 0.2s ease;
 
     &:active {
         box-shadow: none;
@@ -41,7 +41,7 @@
 
     &:not(:disabled):not(.disabled).active,
     &:not(:disabled):not(.disabled):active,
-    .show>&.dropdown-toggle {
+    .show > &.dropdown-toggle {
         color: $gs-white-color;
         background-color: $gs-primary-color;
         border-color: $gs-primary-color;
@@ -65,7 +65,7 @@
 
     &:not(:disabled):not(.disabled).active,
     &:not(:disabled):not(.disabled):active,
-    .show>&.dropdown-toggle {
+    .show > &.dropdown-toggle {
         color: $gs-white-color;
         background-color: $gs-secondary-color;
         border-color: $gs-secondary-color;
@@ -86,12 +86,12 @@
     &:hover,
     &:focus {
         background: $gs-primary-alt-color;
-        color: $gs-white-color
+        color: $gs-white-color;
     }
 
     &:not(:disabled):not(.disabled).active,
     &:not(:disabled):not(.disabled):active,
-    .show>&.dropdown-toggle {
+    .show > &.dropdown-toggle {
         color: $gs-white-color;
         background-color: $gs-primary-alt-color;
         border-color: $gs-primary-alt-color;

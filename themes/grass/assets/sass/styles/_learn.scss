@@ -10,7 +10,7 @@
 .learn-level-label {
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: .08em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: $gs-secondary-light-color;
 }
@@ -22,7 +22,11 @@
 .learn-level-line {
     flex: 1;
     height: 2px;
-    background: linear-gradient(to right, $gs-primary-color--light, $gs-primary-color--lightest);
+    background: linear-gradient(
+        to right,
+        $gs-primary-color--light,
+        $gs-primary-color--lightest
+    );
 }
 
 .learn-path-card {
@@ -32,7 +36,7 @@
     height: 100%;
     padding: 28px 24px;
     background: $gs-white-base-color;
-    transition: background .2s ease;
+    transition: background 0.2s ease;
 
     i {
         color: $gs-primary-color;
@@ -49,7 +53,7 @@
     display: block;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: .08em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     margin-bottom: 6px;
     color: $gs-secondary-light-color;

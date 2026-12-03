@@ -19,7 +19,10 @@ $gs-primary-alt-color: rgb(110, 208, 121);
 
 /* Primary Light Color */
 $gs-primary-light-color: rgb(135, 233, 145);
-$gs-primary-light-color--lighter: rgba($gs-primary-light-color, $gs-alpha-lighter);
+$gs-primary-light-color--lighter: rgba(
+    $gs-primary-light-color,
+    $gs-alpha-lighter
+);
 
 /* Primary Dark Color */
 $gs-primary-dark-color: rgb(8, 139, 54);

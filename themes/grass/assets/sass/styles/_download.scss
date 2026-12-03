@@ -4,12 +4,13 @@
 
 .grass-download-button-group {
     display: inline-flex;
+    gap: 0.5rem;
 }
 
 .btn-download {
     background-color: $gs-primary-color;
     border: solid 1px $gs-primary-color;
-    padding: .75rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     /* Larger padding for the button */
     font-size: 1rem;
     /* Larger font size */
@@ -31,7 +32,7 @@
 .btn-support {
     background-color: $gs-support-color;
     border: solid 1px $gs-support-color;
-    padding: .75rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     font-size: 1rem;
     color: $gs-white-color;
     align-items: center;
@@ -50,13 +51,13 @@
 .btn-outline-support {
     background-color: $gs-white-base-color;
     border: solid 1px $gs-support-color;
-    padding: .75rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     /* Larger padding for the button */
     font-size: 1rem;
     /* Larger font size */
     color: $gs-support-color;
     /* White text color */
-    margin: 0rem 0rem 1rem 0.5rem;
+    margin: 0rem 0rem 1rem 0rem;
     align-items: center;
     gap: 0.5rem;
     display: inline-flex;
@@ -72,7 +73,7 @@
 .btn-outline-white {
     background-color: none;
     border: solid 1px $gs-white-color;
-    padding: .75rem 1.5rem;
+    padding: 0.75rem 1.5rem;
     font-size: 1rem;
     /* Larger font size */
     color: $gs-white-color;
@@ -93,15 +94,13 @@
 }
 
 @include media-breakpoint-down(lg) {
+    // Stack the buttons and give each the full width on phones.
     .grass-download-button-group {
         display: grid;
     }
 
-    .btn-download {
-        display: inline;
-    }
-
-    .btn-outline-support {
-        display: inline;
+    .grass-download-button-group .btn {
+        width: 100%;
+        justify-content: center;
     }
 }

@@ -5,7 +5,6 @@
 }
 
 @include media-breakpoint-down(sm) {
-
     body {
         font-size: 14px !important;
     }
@@ -19,7 +18,7 @@
     }
 
     .nm {
-        padding: .75rem !important;
+        padding: 0.75rem !important;
     }
 
     p,
@@ -86,8 +85,6 @@
         padding: 0 !important;
         font-size: 0.85em !important;
     }
-
-
 }
 
 /* yard-sign's own threshold, not a Bootstrap breakpoint */

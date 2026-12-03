@@ -10,6 +10,17 @@ ul li a {
     padding: 2px 0px;
 }
 
+// Let long URLs in page content break instead of widening the page on
+// phones. Links in lists are inline-block, which sizes them to their
+// longest word, so they also need a max-width to wrap at all.
+main a {
+    overflow-wrap: break-word;
+}
+
+main ul li a {
+    max-width: 100%;
+}
+
 ul li.hdl a {
     font-size: 16px !important;
 }
@@ -46,12 +57,12 @@ blockquote {
 
     &::before {
         position: absolute;
-        content: '';
+        content: "";
         height: 8px;
         width: 8px;
         border-radius: 50%;
         background: $gs-primary-color;
-        opacity: .3;
+        opacity: 0.3;
         left: 0;
         top: 18px;
     }

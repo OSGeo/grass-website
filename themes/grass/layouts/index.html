@@ -33,7 +33,7 @@
                 With a built-in temporal framework and Python API, it enables advanced time series analysis
                 and rapid geospatial programming, optimized for large-scale analysis on various hardware configurations.</p>{{ end }}</div>
 	{{ range (where site.Pages "Params.topic" true) }}
-          <div class="col-lg-3 col-sm-6 mb-4">
+          <div class="col-lg-3 col-sm-6 mb-4 d-grid">
           <a class="px-4 py-5 bg-white shadow text-center d-block fdiv" href="{{ .Permalink }}"><i class="{{ .Params.Icon }} icon d-block mx-auto mb-40"></i>
           <h2 class="mb-3">{{ .Title }}</h2>
           <p class="mb-0">{{ .Params.Description }}</p></a>
@@ -44,9 +44,9 @@
   <section class="section npt bg-gray">
    <div class="container">
     <div class="row">
-        <div class="col-lg-6">
-            <div class="bg-white" id="slides">
-                <div class="carousel slide pdt-20" data-bs-interval="4000" data-bs-ride="carousel" id="carouselUI">
+        <div class="col-lg-6 d-flex mb-4">
+            <div class="bg-white w-100" id="slides">
+                <div class="carousel slide pdt-20 h-100 d-flex flex-column" data-bs-interval="4000" data-bs-ride="carousel" id="carouselUI">
 
                     <div class="carousel-inner">
                         <div class="carousel-item active">
@@ -90,21 +90,21 @@
                             </a>
                         </div>
                     </div>
-                    <div class="row justify-content-center pd-40">
+                    <div class="row justify-content-center pd-40 mt-auto">
                         <a class="btn btn-primary dbl" href="https://numfocus.org/donate-to-grass">SUPPORT US!</a>
                         <!-- <a class="btn btn-primary dbl" href="{{ "learn/gallery" | relURL }}">View gallery</a> -->
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-lg-6">
-            <div class="bg-white" id="news">
-                <div class="row justify-content-center pd-40 mb-40">
-                    <div>
+        <div class="col-lg-6 d-flex mb-4">
+            <div class="bg-white w-100" id="news">
+                <div class="row justify-content-center pdt-20 h-100">
+                    <div class="d-flex flex-column">
                         <h2 class="section-gtitle mb-4">Latest news</h2>{{ range first 3 (where site.RegularPages "Section" "news").ByDate.Reverse}}
                         <h3 class="entry-title"><a class="nws" href="{{.RelPermalink}}">{{ .Title }}</a></h3>
 		        <span class="entry-meta"> <time datetime='{{ .Date.Format "2006-01-02" }}'><i class="fa fa-calendar"></i> {{ .Date.Format "January 02, 2006" }}</time></span>{{ end }}
-                        <div class="row justify-content-center pd-40">
+                        <div class="row justify-content-center pd-40 mt-auto">
                             <a class="btn btn-primary dbl" href="{{ "news" | relURL }}">View All</a>
                         </div>
                     </div>
@@ -115,13 +115,13 @@
 
     <!-- Bottom Row -->
     <div class="row">
-        <div class="col-lg-4 col-sm-6 mb-4">
+        <div class="col-lg-4 col-sm-6 mb-4 d-grid">
             {{ partial "osgeo.html" . }}
         </div>
-        <div class="col-lg-4 col-sm-6 mb-4">
+        <div class="col-lg-4 col-sm-6 mb-4 d-grid">
             {{ partial "zenodo-card.html" . }}
         </div>
-        <div class="col-lg-4 col-sm-6 mb-4">
+        <div class="col-lg-4 col-sm-6 mb-4 d-grid">
             {{ partial "numfocus.html" . }}
         </div>
     </div>
