@@ -18,7 +18,7 @@
 {{- range sort $items "id" $order }}
 <h3>{{ .title }}</h3>
 {{- range .pre_install }}
-<p>{{ .text }}</p>
+<p>{{ .text | markdownify }}</p>
 {{ partial "code-copy.html" . }}
 {{- end }}
 <p>Install with the following shell command:</p>
