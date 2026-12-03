@@ -1,7 +1,7 @@
 ---
 title: GRASS Quarto Design Guide
 description: Adopted from Quarto Documentation
-image: images/LinkedIn-Post-Image.png
+image: /images/other/default-social-image.png
 title-block-banner: true
 author:
   - name: Corey White
@@ -535,82 +535,82 @@ See @tbl-panel for details, especially @tbl-second.
 ### Images
 
 <figure>
-<img src="../../images/logos/large/grass-gradient-horizontal.svg" style="width:25.0%" alt="Width 25%" />
+<img src="/images/logos/grass-horizontal/grass-gradient-horizontal.svg" style="width:25.0%" alt="Width 25%" />
 <figcaption aria-hidden="true">Width 25%</figcaption>
 </figure>
 
 ``` md
-![Width 25%](../../images/logos/large/grass-gradient-horizontal.svg){width=25%}
+![Width 25%](/images/logos/grass-horizontal/grass-gradient-horizontal.svg){width=25%}
 ```
 
 <figure>
-<img src="../../images/logos/large/grass-gradient-horizontal.svg" style="width:50.0%" alt="Width 50%" />
+<img src="/images/logos/grass-horizontal/grass-gradient-horizontal.svg" style="width:50.0%" alt="Width 50%" />
 <figcaption aria-hidden="true">Width 50%</figcaption>
 </figure>
 
 ``` md
-![Width 50%](../../images/logos/large/grass-gradient-horizontal.svg){width=50%}
+![Width 50%](/images/logos/grass-horizontal/grass-gradient-horizontal.svg){width=50%}
 ```
 
 <figure>
-<img src="../../images/logos/large/grass-gradient-horizontal.svg" style="width:75.0%" alt="Width 75%" />
+<img src="/images/logos/grass-horizontal/grass-gradient-horizontal.svg" style="width:75.0%" alt="Width 75%" />
 <figcaption aria-hidden="true">Width 75%</figcaption>
 </figure>
 
 ``` md
-![Width 75%](../../images/logos/large/grass-gradient-horizontal.svg){width=75%}
+![Width 75%](/images/logos/grass-horizontal/grass-gradient-horizontal.svg){width=75%}
 ```
 
 <figure>
-<img src="../../images/logos/large/grass-gradient-horizontal.svg" style="width:100.0%" alt="Width 100%" />
+<img src="/images/logos/grass-horizontal/grass-gradient-horizontal.svg" style="width:100.0%" alt="Width 100%" />
 <figcaption aria-hidden="true">Width 100%</figcaption>
 </figure>
 
 ``` md
-![Width 100%](../../images/logos/large/grass-gradient-horizontal.svg){width=100%}
+![Width 100%](/images/logos/grass-horizontal/grass-gradient-horizontal.svg){width=100%}
 ```
 
 ### Image Link
 
 <figure>
-<a href="https://grass.osgeo.org"><img src="../../images/logos/large/grass-gradient.svg" style="width:20.0%" /></a>
+<a href="https://grass.osgeo.org"><img src="/images/logos/grass-logo/grass-gradient.svg" style="width:20.0%" /></a>
 <figcaption>Caption</figcaption>
 </figure>
 
 ``` md
-[![Caption](../../images/logos/large/grass-gradient.svg){width=20%}](https://grass.osgeo.org)
+[![Caption](/images/logos/grass-logo/grass-gradient.svg){width=20%}](https://grass.osgeo.org)
 ```
 
 ### Image Link with Alt-Text
 
 <figure>
-<a href="https://grass.osgeo.org"><img src="../../images/logos/large/grass-gradient.svg" title="Alt text" style="width:20.0%" /></a>
+<a href="https://grass.osgeo.org"><img src="/images/logos/grass-logo/grass-gradient.svg" title="Alt text" style="width:20.0%" /></a>
 <figcaption>Caption</figcaption>
 </figure>
 
 ``` md
-[![Caption](../../images/logos/large/grass-gradient.svg "Alt text"){width=20%}](https://grass.osgeo.org)
+[![Caption](/images/logos/grass-logo/grass-gradient.svg "Alt text"){width=20%}](https://grass.osgeo.org)
 ```
 
 ### Aligned Images
 
-<img src="../../images/logos/large/grass-gradient.svg" title="Alt text" style="width:20.0%" data-fig-align="left" alt="Aligned Left" />
-<img src="../../images/logos/large/grass-gradient.svg" title="Alt text" style="width:20.0%" data-fig-align="right" alt="Aligned Right" />
+<img src="/images/logos/grass-logo/grass-gradient.svg" title="Alt text" style="width:20.0%" data-fig-align="left" alt="Aligned Left" />
+<img src="/images/logos/grass-logo/grass-gradient.svg" title="Alt text" style="width:20.0%" data-fig-align="right" alt="Aligned Right" />
 
 ``` md
-![Aligned Left](../../images/logos/large/grass-gradient.svg "Alt text"){width=20% fig-align="left"}
-![Aligned Right](../../images/logos/large/grass-gradient.svg "Alt text"){width=20% fig-align="right"}
+![Aligned Left](/images/logos/grass-logo/grass-gradient.svg "Alt text"){width=20% fig-align="left"}
+![Aligned Right](/images/logos/grass-logo/grass-gradient.svg "Alt text"){width=20% fig-align="right"}
 ```
 
 ### Lightbox
 
 <figure>
-<img src="../../images/logos/large/grass-gradient.svg" title="Alt text" class="lightbox" style="width:20.0%" data-fig-align="center" alt="Lightbox" />
+<img src="/images/logos/grass-logo/grass-gradient.svg" title="Alt text" class="lightbox" style="width:20.0%" data-fig-align="center" alt="Lightbox" />
 <figcaption aria-hidden="true">Lightbox</figcaption>
 </figure>
 
 ``` md
-![Lightbox](../../images/logos/large/grass-gradient.svg "Alt text"){width=20% fig-align="center" .lightbox}
+![Lightbox](/images/logos/grass-logo/grass-gradient.svg "Alt text"){width=20% fig-align="center" .lightbox}
 ```
 
 ### Placeholders
@@ -1197,21 +1197,21 @@ The order of attribute for divs and spans follow rules defined in the [pandoc](h
 ### Column Full screen inset
 
 <figure>
-<img src="images/LinkedIn-Post-Image.png" alt="A full screen image" />
+<img src="/images/other/default-social-image.png" alt="A full screen image" />
 <figcaption aria-hidden="true">A full screen image</figcaption>
 </figure>
 
 ### Column Full screen shaded inset
 
 <figure>
-<img src="images/LinkedIn-Post-Image.png" alt="A full screen image" />
+<img src="/images/other/default-social-image.png" alt="A full screen image" />
 <figcaption aria-hidden="true">A full screen image</figcaption>
 </figure>
 
 ### Column Margin
 
 <figure>
-<img src="images/LinkedIn-Post-Image.png" alt="An image in the margin" />
+<img src="/images/other/default-social-image.png" alt="An image in the margin" />
 <figcaption aria-hidden="true">An image in the margin</figcaption>
 </figure>
 
