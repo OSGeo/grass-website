@@ -23,8 +23,11 @@
     <a href="{{ .website }}" target="_blank">Learn More</a>
     <!-- Add Social Media Links -->
     <ul class="list-inline mb-1">
+        {{ $name := .name }}
+        {{ $services := dict "envelope" "Email" "github" "GitHub" "linkedin" "LinkedIn" "mastodon" "Mastodon" "x-twitter" "X" }}
         {{ range .social }}
-        <li class="list-inline-item"><a class="text-color d-inline-block p-1" href="{{ .link }}"><i class="{{ .icon }}"></i></a></li>
+        {{ $service := index $services (replaceRE `.*\bfa-([a-z-]+)$` "$1" .icon) | default "Profile" }}
+        <li class="list-inline-item"><a class="text-color d-inline-block p-1" href="{{ .link }}" aria-label="{{ $name }}: {{ $service }}"><i class="{{ .icon }}" aria-hidden="true"></i></a></li>
         {{ end }}
       </ul>
 </div>

@@ -870,7 +870,7 @@ For more information about tabsets refer to the Quarto Docs [here](https://quart
 
 ## Raw Content
 
-<iframe src="https://grass.osgeo.org/" width="500" height="400"></iframe>
+<iframe src="https://grass.osgeo.org/" title="GRASS website" width="500" height="400"></iframe>
 
 ``` md
 \```{=html}
