@@ -4,7 +4,7 @@ services:
     # Official Hugo image (Extended, Dart Sass, Go, Node.js, Git). Renovate
     # manages this tag; keep it in sync with .devcontainer/devcontainer.json
     # and .github/workflows/.
-    image: ghcr.io/gohugoio/hugo:v0.169.0
+    image: ghcr.io/gohugoio/hugo:v0.172.1
     # Root, as before, so the bind-mounted checkout is writable on any host.
     user: root
     environment:
