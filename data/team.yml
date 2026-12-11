@@ -319,7 +319,7 @@ members:
     country: Belgium
     social:
       - icon: fa fa-envelope
-        link: mlennert@club.worldonline.be
+        link: mailto:mlennert@club.worldonline.be
       - icon: fab fa-github
         link: https://github.com/mlennert
       - icon: fab fa-x-twitter
