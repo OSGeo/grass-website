@@ -1,8 +1,8 @@
 ---
 title: "Windows"
 description: "Install GRASS on Windows with the OSGeo4W installer"
+layout: tab-redirect
 build:
-  render: never
   list: never
 ---
 

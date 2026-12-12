@@ -1,8 +1,8 @@
 ---
 title: "Docker"
 description: "Download GRASS Docker images"
+layout: tab-redirect
 build:
-  render: never
   list: never
 ---
 
