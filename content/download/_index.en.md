@@ -6,12 +6,6 @@ description: "Download and install GRASS"
 topic: true
 weight: 1
 layout: "tabs"
-aliases:
-    - /download/linux
-    - /download/windows
-    - /download/mac
-    - /download/docker
-    - /download/conda
 ---
 
 {{< tabs >}}
