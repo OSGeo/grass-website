@@ -10,7 +10,7 @@ build:
 
 {{< grass-download os="Windows" data="windows" >}}
 
-Install GRASS on Windows with the [OSGeo4W](#osgeo4w) installer. GRASS is also
+Install GRASS on Windows with the [OSGeo4W](#windows-osgeo4w) installer. GRASS is also
 available for Windows (64-bit) from conda-forge — see the **Conda** tab.
 
 ## Installation

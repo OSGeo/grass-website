@@ -112,42 +112,69 @@
             return "Unknown OS";
         }
 
-        // Bootstrap 5 switches the tab itself; react after it is shown.
-        downloadTab
-            .querySelectorAll('a[data-bs-toggle="tab"]')
-            .forEach((tabLink) => {
-                tabLink.addEventListener("shown.bs.tab", (e) => {
-                    var os = e.target.textContent.trim();
-                    updateDownloadButton(os);
-                    if (
-                        window.location.pathname === "/download/" &&
-                        osMap[os]
-                    ) {
-                        history.replaceState(null, null, osMap[os].hash);
-                    }
-                });
-            });
+        const tabs = [
+            ...downloadTab.querySelectorAll('a[data-bs-toggle="tab"]'),
+        ];
 
-        // Select the tab for the current hash, or fall back to the detected OS.
+        function getSectionTarget() {
+            const hash = window.location.hash.slice(1);
+            if (!hash) return null;
+            try {
+                return document.getElementById(decodeURIComponent(hash));
+            } catch {
+                return null;
+            }
+        }
+
+        // Keep a section fragment when opening its containing tab.
+        tabs.forEach((tabLink) => {
+            tabLink.addEventListener("shown.bs.tab", () => {
+                const os = tabLink.textContent.trim();
+                updateDownloadButton(os);
+                const section = getSectionTarget();
+                if (
+                    section?.closest(".tab-pane")?.id ===
+                        tabLink.getAttribute("aria-controls") &&
+                    !section.classList.contains("tab-pane")
+                ) {
+                    section.scrollIntoView();
+                } else if (
+                    window.location.pathname === "/download/" &&
+                    osMap[os]
+                ) {
+                    history.replaceState(null, null, osMap[os].hash);
+                }
+            });
+        });
+
         function selectTabFromHash() {
-            var os;
-            var hash = window.location.hash;
-            if (hash) {
-                const tabByHash = downloadTab.querySelector(
-                    'a[href="' + hash + '"]',
+            const hash = window.location.hash;
+            const section = getSectionTarget();
+            const pane = section?.closest(".tab-pane");
+            const os = detectOS();
+            const tab =
+                tabs.find((link) => link.getAttribute("href") === hash) ||
+                tabs.find(
+                    (link) =>
+                        pane && link.getAttribute("aria-controls") === pane.id,
+                ) ||
+                tabs.find(
+                    (link) => link.getAttribute("href") === osMap[os]?.hash,
                 );
-                os = tabByHash ? tabByHash.textContent.trim() : detectOS();
-            } else {
-                os = detectOS();
+
+            if (tab && window.bootstrap) {
+                if (
+                    tab.classList.contains("active") &&
+                    section &&
+                    section !== pane &&
+                    pane
+                ) {
+                    section.scrollIntoView();
+                } else {
+                    bootstrap.Tab.getOrCreateInstance(tab).show();
+                }
             }
-            var cfg = osMap[os];
-            if (cfg && window.bootstrap) {
-                const tabEl = downloadTab.querySelector(
-                    'a[href="' + cfg.hash + '"]',
-                );
-                if (tabEl) bootstrap.Tab.getOrCreateInstance(tabEl).show();
-            }
-            updateDownloadButton(os);
+            updateDownloadButton(tab ? tab.textContent.trim() : os);
         }
         selectTabFromHash();
         // Also react to in-page hash changes (e.g. links from other pages
