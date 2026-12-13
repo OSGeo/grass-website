@@ -26,7 +26,7 @@ layout: "manuals"
 
 ### Addons documentation
 
-<ul id="links" class="list-unstyled version">
+<ul class="list-unstyled version">
  <li>
   <span class="mwl"><a href="/grass8/manuals/addons/ " target="_blank"> GRASS addons </a></span>
   <a href="/grass8/manuals/addons/" class="inl btn btn-primary" target="_blank">View HTML</a>
@@ -45,7 +45,7 @@ layout: "manuals"
 
 ### Developer documentation
 
-<ul id="links" class="list-unstyled version">
+<ul class="list-unstyled version">
  <li>
   <span class="mwl-l"><a href="/programming8/ " target="_blank">GRASS Programmer's Manual</a></span>
   <a href="/programming8/" class="inl btn btn-primary" target="_blank">View HTML</a>
