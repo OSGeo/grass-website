@@ -100,27 +100,32 @@
           <h3 class="mt-20 grasscolor">Next events</h3>
 
           {{ $events := where (where site.RegularPages "Section" "events") ".Params.event.start" "!=" nil }}
-          {{ range first 3 (sort $events ".Params.event.start" "asc") }}
-            {{ if (time .Params.event.start).After now }}
-              <div class="mb-3">
-                <div class="row align-items-center">
-                  <div class="col-4">
-                    <img src="{{ .Site.BaseURL }}{{ .Params.logo }}" class="eventslogo img-fluid" alt="{{ .Title }}">
-                  </div>
-                  <div class="col-8">
-                    <h4 class="h6 mb-1">
-                      <a href="{{ .Params.website }}" target="_blank" rel="noopener" class="nws">
-                        {{ .Title }}
-                      </a>
-                    </h4>
-                    <p class="mb-0 small text-muted">
-                      {{ .Params.where }}<br>
-                      {{ .Params.event.start }} – {{ .Params.event.end }}
-                    </p>
-                  </div>
+          {{ $today := time (now.Format "2006-01-02") }}
+          {{ $upcoming := slice }}
+          {{ range $events }}
+            {{ if not ((time .Params.event.start).Before $today) }}
+              {{ $upcoming = $upcoming | append . }}
+            {{ end }}
+          {{ end }}
+          {{ range first 3 (sort $upcoming ".Params.event.start" "asc") }}
+            <div class="mb-3">
+              <div class="row align-items-center">
+                <div class="col-4">
+                  <img src="{{ .Site.BaseURL }}{{ .Params.logo }}" class="eventslogo img-fluid" alt="{{ .Title }}">
+                </div>
+                <div class="col-8">
+                  <h4 class="h6 mb-1">
+                    <a href="{{ .Params.website }}" target="_blank" rel="noopener" class="nws">
+                      {{ .Title }}
+                    </a>
+                  </h4>
+                  <p class="mb-0 small text-muted">
+                    {{ .Params.where }}<br>
+                    {{ .Params.event.start }} – {{ .Params.event.end }}
+                  </p>
                 </div>
               </div>
-            {{ end }}
+            </div>
           {{ end }}
 
         </div>
