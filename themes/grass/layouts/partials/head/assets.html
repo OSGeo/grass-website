@@ -11,6 +11,11 @@
   <link rel="stylesheet" href="{{ .Permalink }}">
   {{ end }}
   {{ end }}
+  {{ if eq .Layout "gallery" }}
+  {{ with resources.Get "css/photoswipe/photoswipe.css" }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  {{ end }}
   {{ with resources.Get "css/fontawesome/all.min.css" }}
   <link rel="stylesheet" href="{{ .Permalink }}">
   {{ end }}

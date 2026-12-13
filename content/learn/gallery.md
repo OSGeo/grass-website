@@ -5,8 +5,6 @@ date: 2025-05-21T11:02:05+06:00
 layout: "gallery"
 ---
 
-{{< photoswipe >}}
-
 ### User Interface
 
 <div id="gallery-wrapper">

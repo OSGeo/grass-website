@@ -1,26 +1,27 @@
-{{- if not ($.Page.Scratch.Get "figurecount") }}<link rel="stylesheet" href="{{ .Site.BaseURL }}plugins/gallery/gallery.css">{{ end }}{{- $.Page.Scratch.Add "figurecount" 1 }}{{ $baseURL := .Site.BaseURL }}
 <div class="gallery caption-position-{{ with .Get "caption-position" | default "bottom" }}{{.}}{{end}} caption-effect-{{ with .Get "caption-effect" | default "slide" }}{{.}}{{end}} hover-effect-{{ with .Get "hover-effect" | default "zoom" }}{{.}}{{end}} {{ if ne (.Get "hover-transition") "none" }}hover-transition{{end}}" itemscope itemtype="http://schema.org/ImageGallery">
 	{{- with (.Get "dir") -}}
-		{{- $files := readDir (print "/static/" .) }}
+		{{- $dir := strings.TrimPrefix "/" . }}
+		{{- $files := readDir (path.Join "static" $dir) }}
 		{{- range $files -}}
 			{{- $thumbext := $.Get "thumb" | default "-thumb" }}
 			{{- $isthumb := .Name | findRE ($thumbext | printf "%s\\.") }}
 			{{- $isimg := lower .Name | findRE "\\.(gif|jpg|jpeg|tiff|png|bmp)" }}
 			{{- if and $isimg (not $isthumb) }}
 				{{- $caption :=  .Name | replaceRE "\\..*" "" | humanize }}
-				{{- $linkURL := print $baseURL ($.Get "dir") "/" .Name | absURL }}
+				{{- $imagePath := path.Join $dir .Name }}
+				{{- $image := imageConfig (path.Join "static" $imagePath) }}
 				{{- $thumb := .Name | replaceRE "(\\.)" ($thumbext | printf "%s.") }}
 				{{- $thumbexists := where $files "Name" $thumb }}
-				{{- $thumbURL := print $baseURL ($.Get "dir") "/" $thumb | absURL }}
+				{{- $thumbPath := cond (gt (len $thumbexists) 0) (path.Join $dir $thumb) $imagePath }}
 				<div class="box">
 				  <figure itemprop="associatedMedia" itemscope itemtype="http://schema.org/ImageObject">
-				    <div class="img" style="background-image: url('{{ if $thumbexists }}{{ $thumbURL }}{{ else }}{{ $linkURL }}{{ end }}');" >
-				      <img itemprop="thumbnail" src="{{ if $thumbexists }}{{ $thumbURL }}{{ else }}{{ $linkURL }}{{ end }}" alt="{{ $caption }}" />
-				    </div>
+				    <a href="{{ $imagePath | relURL }}" itemprop="contentUrl"
+				       data-pswp-width="{{ $image.Width }}" data-pswp-height="{{ $image.Height }}">
+				      <img itemprop="thumbnail" src="{{ $thumbPath | relURL }}" alt="{{ $caption }}" />
+				    </a>
 			      <figcaption>
 		          <p>{{ $caption }}</p>
 			      </figcaption>
-				    <a href="{{ $linkURL }}" itemprop="contentUrl" aria-hidden="true" tabindex="-1"></a>
 				  </figure>
 				</div>
 			{{- end }}
