@@ -127,7 +127,7 @@
                     "title": "Mageia",
                     "code": "sudo dnf install grass",
                     "url": {
-                        "href": "https://madb.mageia.org/package/show/name/grass/",
+                        "href": "https://madb.mageialinux-online.org/show?distribution=cauldron&architecture=x86_64&rpm=grass",
                         "label": "Mageia packages"
                     }
                 },
