@@ -51,7 +51,7 @@ Datasets include raster (elevation, landuse), vector (hydrology, administrative 
 Legacy package of geospatial data from the state of North Carolina (NC), USA, offering raster, vector, LiDAR and satellite data (EPSG: 3358).
 The description, list of maps, and a quick usage tutorial are available <a href="https://www.grassbook.org/wp-content/uploads/grasslocations/nc_spm_08_contents.html">here</a>.
 The legacy North Carolina dataset can be downloaded in two versions:
-<ul id="links" class="list-unstyled version">
+<ul class="list-unstyled version">
  <li>
   <span class="mwl"><a href="https://grass.osgeo.org/sampledata/north_carolina/nc_spm_08_grass7.zip" target="_blank"> North Carolina full dataset </a></span>
   <a href="https://grass.osgeo.org/sampledata/north_carolina/nc_spm_08_grass7.zip" class="inl btn btn-primary" target="_blank">Download ZIP (159 MB)</a>
@@ -69,7 +69,7 @@ Spearfish, South Dakota, USA, with raster, vector and point data. See
 the short <a href="/sampledata/spearDB.pdf">documentation</a> and
 <a href="/sampledata/spearfish_docs_1979_p163to171.tar.gz">soil data documentation</a> (with
 <a href="/sampledata/soils_legend.txt">legend</a> for soils map).
-<ul id="links" class="list-unstyled version">
+<ul class="list-unstyled version">
  <li>
   <span class="mwl"><a href="/sampledata/spearfish_grass70data-0.3.tar.gz" target="_blank"> Spearfish dataset </a></span>
   <a href="/sampledata/spearfish_grass70data-0.3.tar.gz" class="inl btn btn-primary" target="_blank">Download TAR.GZ (20 MB)</a>
@@ -80,7 +80,7 @@ the short <a href="/sampledata/spearDB.pdf">documentation</a> and
 
 ### <a name="SpecialTopicDatasets"></a> Datasets for special topics
 
-<ul id="links" class="list-unstyled version">
+<ul class="list-unstyled version">
   <li>
    <span class="mwl"><a href="/grass-stable/manuals/r.sim.water.html" target="_blank"> Overland flow modeling (SIMWE) </a></span>
    <a href="/sampledata/secref_northcarolina_usa_epsg6542.zip" class="inl btn btn-primary" target="_blank">Download ZIP (24 MB)</a>
@@ -133,14 +133,14 @@ the short <a href="/sampledata/spearDB.pdf">documentation</a> and
 Based on the <a href="https://www.naturalearthdata.com/">Natural Earth data collection</a>, a GRASS project with global
 background maps is available in the World Geodetic System 1984 (WGS84). It is provided in two versions, a smaller, basic one and 
 a more comprehensive collection with additional hydrological and ecological data: 
-<ul id="links" class="list-unstyled version">
+<ul class="list-unstyled version">
  <li>
   <span class="mwl"><a href="https://doi.org/10.5281/zenodo.3762773" target="_blank"> Basic global dataset </a></span>
   <a href="https://zenodo.org/records/13370131/files/natural_earth_dataset.zip?download=1" class="inl btn btn-primary" target="_blank">Download ZIP (121.3 MB)</a>
   </li>
 </ul>
 
-<ul id="links" class="list-unstyled version">
+<ul class="list-unstyled version">
  <li>
   <span class="mwl"><a href="https://doi.org/10.5281/zenodo.13370326" target="_blank"> Full global dataset </a></span>
   <a href="https://zenodo.org/records/13370326/files/global-dataset.zip?download=1" class="inl btn btn-primary" target="_blank">Download ZIP (2.2 GB)</a>
