@@ -1,8 +1,8 @@
 ---
 title: "macOS"
 description: "Download bundled GRASS binaries for your Mac"
+layout: tab-redirect
 build:
-  render: never
   list: never
 ---
 

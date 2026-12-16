@@ -1,0 +1,14 @@
+{{- $download := .CurrentSection -}}
+{{- $target := printf "%s#%s" $download.RelPermalink .File.TranslationBaseName -}}
+<!doctype html>
+<html lang="{{ .Language.Locale }}">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ .Title }} | {{ $download.Title }}</title>
+    <link rel="canonical" href="{{ $download.Permalink }}">
+    <meta http-equiv="refresh" content="0; url={{ $target }}">
+  </head>
+  <body>
+    <a href="{{ $target }}">Continue to the {{ .Title }} download instructions</a>
+  </body>
+</html>

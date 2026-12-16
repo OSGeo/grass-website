@@ -1,8 +1,8 @@
 ---
 title: "Linux"
 description: "Install GRASS packages for your favorite Linux distribution"
+layout: tab-redirect
 build:
-  render: never
   list: never
 ---
 
