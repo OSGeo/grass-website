@@ -131,9 +131,9 @@ The Raleigh and Flagstaff datasets can also be downloaded from the GUI.
   width="20%" style="float:left;padding-right:25px;padding-top:5px;padding-bottom:0px">
 </a>
 
-<div style="overflow:hidden">
-
 **New tutorials** on [grass-tutorials.osgeo.org](https://grass-tutorials.osgeo.org/):
+
+<div style="position:relative;left:2rem;margin-left:-2rem;margin-right:2rem">
 
 - Rajveer Bishnoi: [Basic Vector Data Analysis with GRASS](https://grass-tutorials.osgeo.org/content/tutorials/vector_analysis/vector_analysis.html), [Visibility Analysis with GRASS: Fire Lookout Towers](https://grass-tutorials.osgeo.org/content/tutorials/viewshed/visibility_analysis.html), and [Use GRASS tools in QGIS](https://grass-tutorials.osgeo.org/content/tutorials/grass_tools_in_qgis/grass_tools_in_qgis.html)
 - Anna Petrášová: [Getting data into GRASS: building the North Carolina sample dataset](https://grass-tutorials.osgeo.org/content/tutorials/import_data/import_data.html)
@@ -161,6 +161,7 @@ The Raleigh and Flagstaff datasets can also be downloaded from the GUI.
 - Machine learning: *r.learn.assembly* trains voting and stacking ensembles of scikit-learn models, and *r.learn.report* builds a readable report about a trained model.
 - Data import and export: *r.in.ahn.laz* downloads lidar tiles of the Netherlands (AHN), *v.in.ags* downloads features from an ArcGIS Server, and *r.out.3mf* exports terrain for 3D printing.
 
+Most of the new tools were written by Corey White, Paulo van Breugel, and Andy Wickert. Luca Delucchi, Alen Mangafić, Tomaž Žagar, Stefan Blumentrath, Huidae Cho, and Hamish Bowman contributed the others.
 
 
 ## Contributors
