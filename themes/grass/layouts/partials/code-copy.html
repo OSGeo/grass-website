@@ -1,11 +1,17 @@
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        var btn = document.getElementById("{{ .id }}");
-        if (!btn || !btn.previousElementSibling) return;
-        btn.addEventListener('click', function () {
-            navigator.clipboard.writeText(btn.previousElementSibling.textContent).catch(function (err) {
-                console.error('Error in copying text: ', err);
-            });
+        const button = document.getElementById("{{ .id }}");
+        const status = document.getElementById("{{ .id }}-status");
+        const code = button?.previousElementSibling;
+        if (!code || !status) return;
+
+        button.addEventListener('click', async function () {
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+                status.textContent = 'Command copied.';
+            } catch {
+                status.textContent = 'Could not copy automatically. Select and copy the command above.';
+            }
         });
     });
 </script>
@@ -14,6 +20,6 @@
     <div class="code-container m-3 rounded d-flex align-items-center position-relative">
         <pre><code>{{ .code }}</code></pre>
         <button id="{{ .id }}" class="btn btn-clipboard" type="button" aria-label="Copy to clipboard"><i class="fa fa-copy" aria-hidden="true"></i></button>
-        
     </div>
+    <small id="{{ .id }}-status" class="d-block mx-3" role="status"></small>
 </div>
