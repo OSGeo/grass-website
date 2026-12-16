@@ -45,6 +45,13 @@ A large part of this work was started this summer during the [GRASS Community Me
 
 ## GRASS on Windows
 
+<a href="/images/news/grass_8_6_conda_windows.webp">
+<img src="/images/news/grass_8_6_conda_windows.webp"
+  alt="GRASS GUI on Windows with a map of population density in Raleigh, roads, and lakes, and the Data Catalog and layers on the left"
+  title="GRASS installed from conda on Windows, showing population density in Raleigh, North Carolina"
+  width="40%" style="float:right;padding-left:25px;padding-top:5px;padding-bottom:10px">
+</a>
+
 **Addons for OSGeo4W.** The precompiled addons for GRASS from OSGeo4W are now built and distributed by the infrastructure of the project: the CI of the addons repository compiles them, and *g.extension* downloads them from grass.osgeo.org. This way, more developers can help maintain the distribution. Thank you to Martin Landa for the many years of maintaining the wingrass server, which provided the addons until now.
 
 **Conda package on Windows.** The [conda-forge package](/news/2026_05_27_grass_on_conda_forge/) for Windows is built with MSVC, and this build received many fixes. *r.in.pdal* reads point clouds correctly, the database drivers work, the tools which use OpenMP run in parallel, and *g.extension* installs addons compiled for the conda package. The MSVC build with the conda-forge libraries is now built and tested in CI with every change.
@@ -145,19 +152,22 @@ The Raleigh and Flagstaff datasets can also be downloaded from the GUI.
 
 **New addon tools.** More than 40 tools were added to the [addons](/grass-stable/manuals/addons/), which are installed with *g.extension*. By topic:
 
-<a href="/images/news/i.hyper_example.jpg">
-<img src="/images/news/i.hyper_example.jpg"
-  alt="PRISMA SWIR-geology composite generated with i.hyper.import"
-  title="PRISMA SWIR-geology composite generated with i.hyper tools"
-  width="40%" style="float:right;padding-left:15px;padding-top:5px;padding-bottom:10px">
-</a>
+<figure style="width:25%;float:right;clear:right;margin:5px 0 10px 15px">
+<video src="https://learning.openplains.com/content/blog/images/falls_lake_whole_anim_morph.mp4"
+  autoplay loop muted playsinline controls
+  aria-label="Animation of satellite images of Falls Lake, North Carolina, in which the water recedes and the lake bed is exposed along the shores"
+  title="Falls Lake, North Carolina, between July 2025 and July 2026, animated with r.anim.morph from Sentinel-2 images"
+  style="width:100%;height:auto">
+</video>
+<figcaption style="font-size:0.85em;line-height:1.4">Falls Lake drawdown animated with <em>r.anim.morph</em>. Video by <a href="https://openplains.com/">OpenPlains Inc.</a></figcaption>
+</figure>
 
 - Soils: *r.in.ssurgo* downloads and imports SSURGO soil survey data, and *r.soils.rosetta* estimates soil hydraulic parameters from soil texture.
 - Geomorphometry: the *r.dem* toolset for DEM co-registration, differencing, and topographic change analysis, the *r.richdem* toolset for depression filling and breaching, flow accumulation, and terrain attributes with RichDEM, *r.upflowlength*, and *r.surf.volcano* for artificial surfaces shaped like a cone volcano or seamount.
 - Climate and time series: *t.rast.climatologies*, *t.rast.aggregate.seasons*, the *t.rast.trend* toolset (*t.rast.stl* and *t.rast.stl.zonal*) for seasonal and trend decomposition of time series, and *r.noaa.atlas14* for NOAA precipitation-frequency data.
 - Remote sensing: *i.omnicloudmask* for cloud and cloud shadow masks, *i.sentinel3.import*, *t.rast.vi* for vegetation indices of time series, and *v.photo.geometry* for camera positions, image footprints, and overlap of aerial photos, for example from UAV flights.
 - Hyperspectral data: *i.hyper.atcorr* for atmospheric correction, *i.hyper.specresamp* for spectral resampling, and *i.hyper.metadata*.
-- Visualization: *r.barplot* and *r.histogram* for plots of raster values, and *r.anim.morph* for animation frames between two rasters.
+- Visualization: *r.barplot* and *r.histogram* for plots of raster values, and *r.anim.morph* for animation frames between two rasters (see the [tutorial on animating the Falls Lake drawdown](https://learning.openplains.com/content/blog/animating_water_level_change_with_r_anim_morph.html)).
 - Machine learning: *r.learn.assembly* trains voting and stacking ensembles of scikit-learn models, and *r.learn.report* builds a readable report about a trained model.
 - Data import and export: *r.in.ahn.laz* downloads lidar tiles of the Netherlands (AHN), *v.in.ags* downloads features from an ArcGIS Server, and *r.out.3mf* exports terrain for 3D printing.
 
