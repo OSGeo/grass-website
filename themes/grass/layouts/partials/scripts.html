@@ -5,10 +5,21 @@
   hljs.highlightAll();
 </script>
 
-{{/* Browsers that understand type="module" do not need transpiling. */}}
+{{ if eq .Layout "gallery" }}
 {{ $photoswipe := resources.Get "js/photoswipe/photoswipe-lightbox.esm.js" }}
 {{- $photoswipe_min := $photoswipe | resources.Minify | resources.Fingerprint -}}
-<script src="{{ $photoswipe_min.RelPermalink }}" integrity="{{ $photoswipe_min.Data.Integrity }}" type="module"></script>
+{{ $photoswipe_core := resources.Get "js/photoswipe/photoswipe.esm.js" | resources.Minify | resources.Fingerprint }}
+<script type="module">
+  import PhotoSwipeLightbox from {{ $photoswipe_min.RelPermalink }};
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: ".gallery",
+    children: "a[data-pswp-width]",
+    pswpModule: () => import({{ $photoswipe_core.RelPermalink }})
+  });
+  lightbox.init();
+</script>
+{{ end }}
 
 <!-- Bundle, minify and fingerprint js assets before loading -->
 {{ $contrib := resources.Get "js/contributor_ad.js" }}
