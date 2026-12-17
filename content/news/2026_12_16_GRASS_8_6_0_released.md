@@ -401,9 +401,11 @@ Translations continue in [Weblate](https://weblate.osgeo.org/projects/grass-gis/
 <div id="fig-community-meeting" class="row">
 <div class="col-md-7">
 
-GRASS is a [NumFOCUS Fiscally Sponsored Project](https://numfocus.org/sponsored-projects) and an OSGeo Project. Many people contribute to GRASS without any dedicated financial support. Financial support is also what brings contributors together in person, as at this year's Community Meeting [(Figure 9)](#fig-community-meeting).
+Many of the people behind this release contribute to GRASS without any dedicated financial support. Donations and sponsorships help sustain that work and bring contributors together in person, as at this year's Community Meeting [(Figure 9)](#fig-community-meeting).
 
-If you would like to help sustain this work, you can [**donate to GRASS through NumFOCUS**](https://numfocus.org/donate-to-grass) or learn more on our [sponsoring page](/contribute/sponsoring/).
+Thank you to everyone who supported GRASS financially during this release cycle, from individual donors to corporate and institutional sponsors.
+
+GRASS is a [NumFOCUS Fiscally Sponsored Project](https://numfocus.org/sponsored-projects) and an OSGeo Project. If you would like to help, you can [**donate to GRASS through NumFOCUS**](https://numfocus.org/donate-to-grass) or learn about other ways to contribute on our [sponsoring page](/contribute/sponsoring/).
 
 {{< support-button text="Donate to GRASS" >}}
 
@@ -425,25 +427,37 @@ If you would like to help sustain this work, you can [**donate to GRASS through 
 
 **Packages and installers**
 
-- [Windows](/download/#windows)
-- [macOS](/download/#mac)
-- [Linux](/download/#linux)
-- [conda](/download/#conda)
+<div class="news-links">
+<a class="news-stat" href="/download/#windows">
+<span class="news-stat-icon"><i class="fa-brands fa-windows" aria-hidden="true"></i></span>
+<span class="news-link-title">Windows</span>
+<span class="news-stat-label">OSGeo4W installer</span>
+</a>
+<a class="news-stat" href="/download/#mac">
+<span class="news-stat-icon"><i class="fa-brands fa-apple" aria-hidden="true"></i></span>
+<span class="news-link-title">macOS</span>
+<span class="news-stat-label">Installers and MacPorts</span>
+</a>
+<a class="news-stat" href="/download/#linux">
+<span class="news-stat-icon"><i class="fa-brands fa-linux" aria-hidden="true"></i></span>
+<span class="news-link-title">Linux</span>
+<span class="news-stat-label">Packages for your distribution</span>
+</a>
+<a class="news-stat" href="/download/#conda">
+<span class="news-stat-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+<span class="news-link-title">conda</span>
+<span class="news-stat-label">Windows, macOS, and Linux</span>
+</a>
+</div>
 
-Packaging for these platforms is underway.
+**Source code and more**
 
-**Source code and extras**
-
-- From [GitHub](https://github.com/OSGeo/grass/releases/tag/8.6.0) or [grass.osgeo.org](/grass86/source/)
-- [Explore and try in Binder](https://mybinder.org/v2/gh/OSGeo/grass/8.6.0?urlpath=lab%2Ftree%2Fdoc%2Fexamples%2Fnotebooks%2Fjupyter_example.ipynb)
-- DOI: [10.5281/zenodo.25308621](https://doi.org/10.5281/zenodo.25308621)
-
-## More about GRASS
-
-- Explore our [tutorials](https://grass-tutorials.osgeo.org/), covering both introductory material and advanced topics.
-- See the [tool manual pages](/grass86/manuals/) for details and examples.
-- [Get in touch with us.](/about/community/)
-- Feel like supporting the project? [Donate](https://numfocus.org/donate-to-grass) or [sponsor us](/contribute/sponsoring/)!
+<ul class="list-unstyled ms-0 news-inline-links news-icon-list">
+<li><i class="fa-brands fa-github fa-fw me-2 grass-green-dark" aria-hidden="true"></i>Source code on <a href="https://github.com/OSGeo/grass/releases/tag/8.6.0">GitHub</a> or <a href="/grass86/source/">grass.osgeo.org</a></li>
+<li><i class="fa-solid fa-rocket fa-fw me-2 grass-green-dark" aria-hidden="true"></i><a href="https://mybinder.org/v2/gh/OSGeo/grass/8.6.0?urlpath=lab%2Ftree%2Fdoc%2Fexamples%2Fnotebooks%2Fjupyter_example.ipynb">Explore and try in Binder</a></li>
+<li><i class="fa-solid fa-quote-right fa-fw me-2 grass-green-dark" aria-hidden="true"></i>Cite this release: DOI <a href="https://doi.org/10.5281/zenodo.25308621">10.5281/zenodo.25308621</a></li>
+<li><i class="fa-solid fa-comments fa-fw me-2 grass-green-dark" aria-hidden="true"></i><a href="/about/community/">Get in touch with us</a></li>
+</ul>
 
 ---
 

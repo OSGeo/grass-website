@@ -281,6 +281,49 @@ li.parent a {
     line-height: 1.4;
 }
 
+// Grid of links in news posts which reuses the stat boxes.
+.news-links {
+    --news-stat-color: #{$gs-secondary-alt-color};
+    display: grid;
+    // minmax(0, 1fr) keeps the columns equal when a label is one long word.
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+    text-align: center;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .news-stat-label {
+        overflow-wrap: anywhere;
+    }
+}
+
+.news-link-title {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: $gs-secondary-color;
+
+    .news-stat:hover &,
+    .news-stat:focus-visible & {
+        color: #fff;
+    }
+}
+
+// Wrapped lines align with the text, not the icon.
+.news-icon-list li {
+    padding-left: 1.75rem;
+    text-indent: -1.75rem;
+
+    // The indent is inherited and would shift the glyph inside its box.
+    i {
+        text-indent: 0;
+    }
+}
+
 // The stats move out from the logo one after another when the page loads.
 // A stat starts at the logo, which is in a different place at each width.
 @keyframes news-stat-emerge {
