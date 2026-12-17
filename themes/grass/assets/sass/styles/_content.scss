@@ -219,6 +219,34 @@ li.parent a {
 }
 
 // A stat is an outlined box. The fill is only used by the animation.
+.news-stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    color: $gs-primary-dark-color;
+    background: $gs-primary-color--lightest;
+    border-radius: 50%;
+}
+
+.news-stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: $gs-primary-dark-color;
+}
+
+.news-stat-label {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
 // Each box has one color, and together they step from the primary to the
 // secondary color.
 .news-stat {
@@ -249,36 +277,12 @@ li.parent a {
 
 @for $i from 0 through 4 {
     .news-stats > :nth-child(#{$i + 2}) {
-        --news-stat-color: #{mix($gs-secondary-color, $gs-primary-color, $i * 25%)};
+        --news-stat-color: #{mix(
+            $gs-secondary-color,
+            $gs-primary-color,
+            $i * 25%
+        )};
     }
-}
-
-.news-stat-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-bottom: 0.75rem;
-    font-size: 1.125rem;
-    color: $gs-primary-dark-color;
-    background: $gs-primary-color--lightest;
-    border-radius: 50%;
-}
-
-.news-stat-value {
-    display: block;
-    font-size: 2.5rem;
-    font-weight: 700;
-    line-height: 1;
-    color: $gs-primary-dark-color;
-}
-
-.news-stat-label {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: 0.875rem;
-    line-height: 1.4;
 }
 
 // Grid of links in news posts which reuses the stat boxes.
@@ -319,7 +323,7 @@ li.parent a {
     text-indent: -1.75rem;
 
     // The indent is inherited and would shift the glyph inside its box.
-    i {
+    .fa-fw {
         text-indent: 0;
     }
 }
