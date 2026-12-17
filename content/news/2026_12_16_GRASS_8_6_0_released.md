@@ -280,17 +280,87 @@ The Raleigh and Flagstaff datasets can also be downloaded from the GUI.
 
 **New addon tools.** More than 40 tools were added to the [addons](/grass86/manuals/addons/), which are installed with *g.extension*. By topic:
 
-<div class="news-inline-links">
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 my-3">
+<div class="col">
+<div class="card h-100">
+<h3 class="card-header text-bg-secondary h5 m-0"><i class="fa-solid fa-layer-group me-2" aria-hidden="true"></i>Soils</h3>
+<div class="card-body">
 
-- Soils: *r.in.ssurgo* downloads and imports SSURGO soil survey data, and *r.soils.rosetta* estimates soil hydraulic parameters from soil texture.
-- Geomorphometry: the *r.dem* toolset for DEM co-registration, differencing, and topographic change analysis, the *r.richdem* toolset for depression filling and breaching, flow accumulation, and terrain attributes with RichDEM, *r.upflowlength*, and *r.surf.volcano* for artificial surfaces shaped like a cone volcano or seamount.
-- Climate and time series: *t.rast.climatologies*, *t.rast.aggregate.seasons*, the *t.rast.trend* toolset (*t.rast.stl* and *t.rast.stl.zonal*) for seasonal and trend decomposition of time series, and *r.noaa.atlas14* for NOAA precipitation-frequency data.
-- Remote sensing: *i.omnicloudmask* for cloud and cloud shadow masks, *i.sentinel3.import*, *t.rast.vi* for vegetation indices of time series, and *v.photo.geometry* for camera positions, image footprints, and overlap of aerial photos, for example from UAV flights.
-- Hyperspectral data: *i.hyper.atcorr* for atmospheric correction, *i.hyper.specresamp* for spectral resampling, and *i.hyper.metadata*.
-- Visualization: *r.barplot* and *r.histogram* for plots of raster values, and *r.anim.morph* for animation frames between two rasters [(Figure 7)](#fig-anim-morph) (see the [tutorial on animating the Falls Lake drawdown](https://learning.openplains.com/content/blog/animating_water_level_change_with_r_anim_morph.html)).
-- Machine learning: *r.learn.assembly* trains voting and stacking ensembles of scikit-learn models, and *r.learn.report* builds a readable report about a trained model.
-- Data import and export: *r.in.ahn.laz* downloads lidar tiles of the Netherlands (AHN), *v.in.ags* downloads features from an ArcGIS Server, and *r.out.3mf* exports terrain for 3D printing.
+[*r.in.ssurgo*](/grass86/manuals/addons/r.in.ssurgo.html) downloads and imports SSURGO soil survey data, and [*r.soils.rosetta*](/grass86/manuals/addons/r.soils.rosetta.html) estimates soil hydraulic parameters from soil texture.
 
+</div>
+</div>
+</div>
+<div class="col">
+<div class="card h-100">
+<h3 class="card-header text-bg-secondary h5 m-0"><i class="fa-solid fa-mountain me-2" aria-hidden="true"></i>Geomorphometry</h3>
+<div class="card-body">
+
+The [*r.dem*](/grass86/manuals/addons/r.dem.html) toolset for DEM co-registration, differencing, and topographic change analysis, the [*r.richdem*](/grass86/manuals/addons/r.richdem.html) toolset for depression filling and breaching, flow accumulation, and terrain attributes with RichDEM, [*r.upflowlength*](/grass86/manuals/addons/r.upflowlength.html), and [*r.surf.volcano*](/grass86/manuals/addons/r.surf.volcano.html) for artificial surfaces shaped like a cone volcano or seamount.
+
+</div>
+</div>
+</div>
+<div class="col">
+<div class="card h-100">
+<h3 class="card-header text-bg-secondary h5 m-0"><i class="fa-solid fa-cloud-sun me-2" aria-hidden="true"></i>Climate and time series</h3>
+<div class="card-body">
+
+[*t.rast.climatologies*](/grass86/manuals/addons/t.rast.climatologies.html), [*t.rast.aggregate.seasons*](/grass86/manuals/addons/t.rast.aggregate.seasons.html), the [*t.rast.trend*](/grass86/manuals/addons/t.rast.trend.html) toolset ([*t.rast.stl*](/grass86/manuals/addons/t.rast.stl.html) and [*t.rast.stl.zonal*](/grass86/manuals/addons/t.rast.stl.zonal.html)) for seasonal and trend decomposition of time series, and [*r.noaa.atlas14*](/grass86/manuals/addons/r.noaa.atlas14.html) for NOAA precipitation-frequency data.
+
+</div>
+</div>
+</div>
+<div class="col">
+<div class="card h-100">
+<h3 class="card-header text-bg-secondary h5 m-0"><i class="fa-solid fa-satellite me-2" aria-hidden="true"></i>Remote sensing</h3>
+<div class="card-body">
+
+[*i.omnicloudmask*](/grass86/manuals/addons/i.omnicloudmask.html) for cloud and cloud shadow masks, [*i.sentinel3.import*](/grass86/manuals/addons/i.sentinel3.import.html), [*t.rast.vi*](/grass86/manuals/addons/t.rast.vi.html) for vegetation indices of time series, and [*v.photo.geometry*](/grass86/manuals/addons/v.photo.geometry.html) for camera positions, image footprints, and overlap of aerial photos, for example from UAV flights.
+
+</div>
+</div>
+</div>
+<div class="col">
+<div class="card h-100">
+<h3 class="card-header text-bg-secondary h5 m-0"><i class="fa-solid fa-rainbow me-2" aria-hidden="true"></i>Hyperspectral data</h3>
+<div class="card-body">
+
+[*i.hyper.atcorr*](/grass86/manuals/addons/i.hyper.atcorr.html) for atmospheric correction, [*i.hyper.specresamp*](/grass86/manuals/addons/i.hyper.specresamp.html) for spectral resampling, and [*i.hyper.metadata*](/grass86/manuals/addons/i.hyper.metadata.html).
+
+</div>
+</div>
+</div>
+<div class="col">
+<div class="card h-100">
+<h3 class="card-header text-bg-secondary h5 m-0"><i class="fa-solid fa-chart-column me-2" aria-hidden="true"></i>Visualization</h3>
+<div class="card-body">
+
+[*r.barplot*](/grass86/manuals/addons/r.barplot.html) and [*r.histogram*](/grass86/manuals/addons/r.histogram.html) for plots of raster values, and [*r.anim.morph*](/grass86/manuals/addons/r.anim.morph.html) for animation frames between two rasters [(Figure 7)](#fig-anim-morph) (see the [tutorial on animating the Falls Lake drawdown](https://learning.openplains.com/content/blog/animating_water_level_change_with_r_anim_morph.html)).
+
+</div>
+</div>
+</div>
+<div class="col">
+<div class="card h-100">
+<h3 class="card-header text-bg-secondary h5 m-0"><i class="fa-solid fa-brain me-2" aria-hidden="true"></i>Machine learning</h3>
+<div class="card-body">
+
+[*r.learn.assembly*](/grass86/manuals/addons/r.learn.assembly.html) trains voting and stacking ensembles of scikit-learn models, and [*r.learn.report*](/grass86/manuals/addons/r.learn.report.html) builds a readable report about a trained model.
+
+</div>
+</div>
+</div>
+<div class="col">
+<div class="card h-100">
+<h3 class="card-header text-bg-secondary h5 m-0"><i class="fa-solid fa-right-left me-2" aria-hidden="true"></i>Data import and export</h3>
+<div class="card-body">
+
+[*r.in.ahn.laz*](/grass86/manuals/addons/r.in.ahn.laz.html) downloads lidar tiles of the Netherlands (AHN), [*v.in.ags*](/grass86/manuals/addons/v.in.ags.html) downloads features from an ArcGIS Server, and [*r.out.3mf*](/grass86/manuals/addons/r.out.3mf.html) exports terrain for 3D printing.
+
+</div>
+</div>
+</div>
 </div>
 
 <figure id="fig-anim-morph" class="news-figure news-figure-sm">
