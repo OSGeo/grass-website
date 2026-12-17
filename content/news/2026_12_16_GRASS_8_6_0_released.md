@@ -1,6 +1,6 @@
 ---
 title: "GRASS 8.6.0 released"
-date: 2026-12-15T12:00:00-05:00
+date: 2026-12-16T12:00:00-05:00
 layout: "news"
 author: Corey White and Anna Petrasova
 ---
@@ -20,7 +20,7 @@ A large part of this work was started this summer during the [GRASS Community Me
 
 
 
-**Faster than GRASS 8.5 on the same machine.** With 8 threads, the new version is up to 8 times faster than 8.5.0: [*r.param.scale*](/grass-stable/manuals/r.param.scale.html), [*r.sim.water*](/grass-stable/manuals/r.sim.water.html), and [*r.geomorphon*](/grass-stable/manuals/r.geomorphon.html) 7 to 8 times, [*r.resamp.stats*](/grass-stable/manuals/r.resamp.stats.html) 5 times, and *r.mapcalc* with `rand()` 3 times. More threads need very little extra memory, and peak memory stays well below the size of the input, also for a raster of 2 billion cells. *r.geomorphon* and *r.param.scale* were parallelized by Kaushik Raja in his Google Summer of Code project.
+**Faster than GRASS 8.5 on the same machine.** With 8 threads, the new version is up to 8 times faster than 8.5.0: [*r.param.scale*](/grass86/manuals/r.param.scale.html), [*r.sim.water*](/grass86/manuals/r.sim.water.html), and [*r.geomorphon*](/grass86/manuals/r.geomorphon.html) 7 to 8 times, [*r.resamp.stats*](/grass86/manuals/r.resamp.stats.html) 5 times, and *r.mapcalc* with `rand()` 3 times. More threads need very little extra memory, and peak memory stays well below the size of the input, also for a raster of 2 billion cells. *r.geomorphon* and *r.param.scale* were parallelized by Kaushik Raja in his Google Summer of Code project.
 
 <a href="/images/news/r_geomorphon_benchmark_threads.png">
 <img src="/images/news/r_geomorphon_benchmark_threads.png"
@@ -29,11 +29,11 @@ A large part of this work was started this summer during the [GRASS Community Me
   width="60%" style="float:left;padding-top:1px;padding-bottom:10px;padding-right:10px">
 </a>
 
-**Scaling to many cores.** On a 64-core machine, the new [*v.ppa*](/grass-stable/manuals/v.ppa.html) runs up to 54 times faster with 64 threads than with one, *r.geomorphon* 41 times, and the reworked *r.sim.water* and *r.sim.sediment* about 30 times.
+**Scaling to many cores.** On a 64-core machine, the new [*v.ppa*](/grass86/manuals/v.ppa.html) runs up to 54 times faster with 64 threads than with one, *r.geomorphon* 41 times, and the reworked *r.sim.water* and *r.sim.sediment* about 30 times.
 
 **Performance sections in the manual.** The manuals of *r.mapcalc*, *r.param.scale*, *r.resamp.stats*, *r.geomorphon*, *r.sim.water*, *v.geometry*, and *v.ppa* now have a Performance section with a figure of run time, speedup, and memory like the one here, and each has a benchmark script in the source code which draws the same figure.
 
-**One page on performance.** The new page [Performance and large data processing](/grass-stable/manuals/performance_large_data.html) explains the shared `nprocs` and `memory` options, how to set defaults for a session with `NPROCS` and `MEMORYMB`, and what happens when several tools run side by side.
+**One page on performance.** The new page [Performance and large data processing](/grass86/manuals/performance_large_data.html) explains the shared `nprocs` and `memory` options, how to set defaults for a session with `NPROCS` and `MEMORYMB`, and what happens when several tools run side by side.
 
 **Random numbers.** Random number generation in the library was reworked. The generator is now safe to use from several threads, and tools can have random number states of their own, which give the same results for the same seed regardless of the number of threads. With that, *r.mapcalc* now evaluates expressions with `rand()` in parallel, and each walker in *r.sim.water* and *r.sim.sediment* has random numbers of its own. This work was done by Václav Petráš and Māris Nartišs.
 
@@ -65,7 +65,7 @@ A large part of this work was started this summer during the [GRASS Community Me
   width="40%" style="float:left;padding-right:10px;padding-top:0px;padding-bottom:0px">
 </a>
 
-**Jupyter notebooks.** The GUI can now [start and manage Jupyter notebooks](/grass-stable/manuals/wxGUI.jupyter.html) for the current project, from the *File* menu or the toolbar. A notebook opens either in the web browser, with a panel in the GUI to control the Jupyter server, or directly in the GUI as a tab next to the map display. In the tab, new notebooks are created with the GRASS imports and the session already set up, and existing notebooks can be imported and exported. An optional welcome notebook has examples to start from. Several notebook directories can be open at the same time, each in its own tab, and the Jupyter servers stop when GRASS exits. This work was led by Linda Karlovská with Tomáš Zigo, Edouard Choinière, Anna Petrášová, and Václav Petráš.
+**Jupyter notebooks.** The GUI can now [start and manage Jupyter notebooks](/grass86/manuals/wxGUI.jupyter.html) for the current project, from the *File* menu or the toolbar. A notebook opens either in the web browser, with a panel in the GUI to control the Jupyter server, or directly in the GUI as a tab next to the map display. In the tab, new notebooks are created with the GRASS imports and the session already set up, and existing notebooks can be imported and exported. An optional welcome notebook has examples to start from. Several notebook directories can be open at the same time, each in its own tab, and the Jupyter servers stop when GRASS exits. This work was led by Linda Karlovská with Tomáš Zigo, Edouard Choinière, Anna Petrášová, and Václav Petráš.
 
 
 
@@ -86,7 +86,7 @@ A large part of this work was started this summer during the [GRASS Community Me
 
 ## More highlights
 
-**New tools.** [*v.ppa*](/grass-stable/manuals/v.ppa.html) brings point pattern analysis to GRASS, and [*v.geometry*](/grass-stable/manuals/v.geometry.html) gives direct access to vector geometry measurements such as area, length, and perimeter.
+**New tools.** [*v.ppa*](/grass86/manuals/v.ppa.html) brings point pattern analysis to GRASS, and [*v.geometry*](/grass86/manuals/v.geometry.html) gives direct access to vector geometry measurements such as area, length, and perimeter.
 
 **Tool improvements.**
 
@@ -104,7 +104,7 @@ A large part of this work was started this summer during the [GRASS Community Me
 
 **Temporal framework.** *t.list*, *t.info*, *t.rast.univar*, *t.vect.db.select*, and *t.connect* have new output formats including JSON. *t.list* can list several dataset types at once and select mapsets. Connections to the temporal database are more robust, especially for mapsets which are only read. Stefan Blumentrath and Saket Kumar Mall did most of this work.
 
-**Python API.** *grass.script* has a new *create_mapset()* function. A new [migration guide](/grass-stable/manuals/migration_to_grass_tools_python_api.html) shows how to move from *run_command()* to *grass.tools*, and the example notebooks now use *grass.tools*. The Python API works with every multiprocessing start method, including forkserver, the default on Linux since Python 3.14. The minimum supported Python version is now 3.11.
+**Python API.** *grass.script* has a new *create_mapset()* function. A new [migration guide](/grass86/manuals/migration_to_grass_tools_python_api.html) shows how to move from *run_command()* to *grass.tools*, and the example notebooks now use *grass.tools*. The Python API works with every multiprocessing start method, including forkserver, the default on Linux since Python 3.14. The minimum supported Python version is now 3.11.
 
 **Documentation.** The transition to modern Markdown documentation is done. The man pages are now generated from the Markdown sources, the manual website is built with Zensical, and *g.manual* and the GUI show the new pages. The legacy HTML pages will be removed in the next release.
 
@@ -150,7 +150,7 @@ The Raleigh and Flagstaff datasets can also be downloaded from the GUI.
 
 </div>
 
-**New addon tools.** More than 40 tools were added to the [addons](/grass-stable/manuals/addons/), which are installed with *g.extension*. By topic:
+**New addon tools.** More than 40 tools were added to the [addons](/grass86/manuals/addons/), which are installed with *g.extension*. By topic:
 
 <figure style="width:25%;float:right;clear:right;margin:5px 0 10px 15px">
 <video src="https://learning.openplains.com/content/blog/images/falls_lake_whole_anim_morph.mp4"
@@ -210,17 +210,17 @@ Packaging for these platforms is underway.
 
 **Source code and extras**
 
-- From [GitHub](https://github.com/OSGeo/grass/releases/tag/8.6.0) or [grass.osgeo.org](/grass-stable/source/)
+- From [GitHub](https://github.com/OSGeo/grass/releases/tag/8.6.0) or [grass.osgeo.org](/grass86/source/)
 - [Explore and try in Binder](https://mybinder.org/v2/gh/OSGeo/grass/8.6.0?urlpath=lab%2Ftree%2Fdoc%2Fexamples%2Fnotebooks%2Fjupyter_example.ipynb)
 - DOI: [10.5281/zenodo.25308621](https://doi.org/10.5281/zenodo.25308621)
 
 ## More about GRASS
 
 - Explore our [tutorials](https://grass-tutorials.osgeo.org/), covering both introductory material and advanced topics.
-- See the [tool manual pages](/grass-stable/manuals/) for details and examples.
+- See the [tool manual pages](/grass86/manuals/) for details and examples.
 - [Get in touch with us.](/about/community/)
 - Feel like supporting the project? [Donate](https://numfocus.org/donate-to-grass) or [sponsor us](/contribute/sponsoring/)!
 
 ---
 
-*This post was prepared by Corey White and Anna Petrasova on behalf of the GRASS community. The release itself is the work of a broad community of contributors, many of them acknowledged above, and many more visible on [GitHub](https://github.com/OSGeo/grass/graphs/contributors?from=5%2F8%2F2026&to=12%2F15%2F2026) and other places.*
+*This post was prepared by Corey White and Anna Petrasova on behalf of the GRASS community. The release itself is the work of a broad community of contributors, many of them acknowledged above, and many more visible on [GitHub](https://github.com/OSGeo/grass/graphs/contributors?from=5%2F8%2F2026&to=12%2F16%2F2026) and other places.*
