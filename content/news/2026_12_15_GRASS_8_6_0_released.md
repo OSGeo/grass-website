@@ -2,7 +2,7 @@
 title: "GRASS 8.6.0 released"
 date: 2026-12-15T12:00:00-05:00
 layout: "news"
-author: Corey White
+author: Corey White and Anna Petrasova
 ---
 
 <a href="/images/logos/grass-logo/grass-logo-gradient-transparent@2x.png">
@@ -212,7 +212,7 @@ Packaging for these platforms is underway.
 
 - From [GitHub](https://github.com/OSGeo/grass/releases/tag/8.6.0) or [grass.osgeo.org](/grass-stable/source/)
 - [Explore and try in Binder](https://mybinder.org/v2/gh/OSGeo/grass/8.6.0?urlpath=lab%2Ftree%2Fdoc%2Fexamples%2Fnotebooks%2Fjupyter_example.ipynb)
-- DOI: [10.5281/zenodo.5176030](https://doi.org/10.5281/zenodo.5176030)
+- DOI: [10.5281/zenodo.25308621](https://doi.org/10.5281/zenodo.25308621)
 
 ## More about GRASS
 
@@ -223,4 +223,4 @@ Packaging for these platforms is underway.
 
 ---
 
-*This post was prepared by Corey White on behalf of the GRASS community. The release itself is the work of a broad community of contributors, many of them acknowledged above, and many more visible on [GitHub](https://github.com/OSGeo/grass/graphs/contributors?from=5%2F8%2F2026&to=12%2F15%2F2026) and other places.*
+*This post was prepared by Corey White and Anna Petrasova on behalf of the GRASS community. The release itself is the work of a broad community of contributors, many of them acknowledged above, and many more visible on [GitHub](https://github.com/OSGeo/grass/graphs/contributors?from=5%2F8%2F2026&to=12%2F15%2F2026) and other places.*
