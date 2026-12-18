@@ -121,3 +121,202 @@ li.parent a {
     color: $gs-grey-dark-color;
     font-weight: 600 !important;
 }
+
+// Links in lists are inline-block, so a link in the middle of a list item
+// moves to a line of its own on phones. This keeps them in the text.
+.news-inline-links li a {
+    display: inline;
+}
+
+// Figures in news posts, used with the figure shortcode.
+.news-figure {
+    max-width: 720px;
+    margin: 2rem auto;
+    text-align: center;
+
+    img,
+    video {
+        max-width: 100%;
+        height: auto;
+    }
+
+    figcaption {
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        line-height: 1.4;
+        color: $gs-grey-dark-color;
+
+        p {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.news-figure-sm {
+    max-width: 440px;
+}
+
+// For wide plots which are hard to read when scaled down.
+.news-figure-wide {
+    max-width: 900px;
+}
+
+// Crops the displayed image to 16:9 without changing the file.
+.news-figure-16x9 img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 55%;
+}
+
+// Key numbers in news posts.
+.news-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 2.5rem 0;
+    text-align: center;
+
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+// A stat is an outlined box. The fill is only used by the animation.
+.news-stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    color: $gs-primary-dark-color;
+    background: $gs-primary-color--lightest;
+    border-radius: 50%;
+}
+
+.news-stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: $gs-primary-dark-color;
+}
+
+.news-stat-label {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+// Each box has one color, and together they step from the primary to the
+// secondary color.
+.news-stat {
+    display: block;
+    padding: 1.25rem 0.5rem;
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid var(--news-stat-color);
+    border-radius: 0.5rem;
+    transition: background-color 0.2s;
+
+    // A stat links to its section and is filled again when pointed at.
+    &:hover,
+    &:focus-visible {
+        color: #fff;
+        background-color: var(--news-stat-color);
+
+        .news-stat-value {
+            color: #fff;
+        }
+
+        .news-stat-icon {
+            color: #fff;
+            background: rgba(#fff, 0.2);
+        }
+    }
+}
+
+@for $i from 0 through 3 {
+    .news-stats > :nth-child(#{$i + 1}) {
+        --news-stat-color: #{mix(
+            $gs-secondary-color,
+            $gs-primary-color,
+            $i * 33.333%
+        )};
+    }
+}
+
+// Wrapped lines align with the text, not the icon.
+.news-icon-list li {
+    padding-left: 1.75rem;
+    text-indent: -1.75rem;
+
+    // The indent is inherited and would shift the glyph inside its box.
+    .fa-fw {
+        text-indent: 0;
+    }
+}
+
+// The stats appear one after another when the page loads.
+@keyframes news-stat-emerge {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// The boxes are filled until all stats are in place, then only outlined.
+// Without "to", a keyframe ends at the regular style of the element.
+@keyframes news-stat-fill {
+    from {
+        background-color: var(--news-stat-color);
+    }
+}
+
+@keyframes news-stat-ink {
+    from {
+        color: #fff;
+    }
+}
+
+@keyframes news-stat-badge {
+    from {
+        color: #fff;
+        background: rgba(#fff, 0.2);
+    }
+}
+
+// The last stat is in place 1.5 s after the page loads.
+$news-stat-settle: 0.6s 1.5s backwards;
+
+@media (prefers-reduced-motion: no-preference) {
+    .news-stat-value,
+    .news-stat-label {
+        animation: news-stat-ink $news-stat-settle;
+    }
+
+    .news-stat-icon {
+        animation: news-stat-badge $news-stat-settle;
+    }
+
+    .news-stats > * {
+        animation:
+            news-stat-emerge 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+            news-stat-fill $news-stat-settle;
+        animation-delay: calc(0.2s + var(--i) * 0.15s), 1.5s;
+    }
+
+    @for $i from 1 through 4 {
+        .news-stats > :nth-child(#{$i}) {
+            --i: #{$i};
+        }
+    }
+}

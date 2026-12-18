@@ -36,9 +36,9 @@ snapshot of the software (e.g., a specific 8.x release). All the version specifi
 linked to the concept DOI of the GRASS project.
 
 - GRASS Development Team, 2026. Geographic Resources Analysis Support System
-  (GRASS) Software, Version 8.5.0 Open Source Geospatial Foundation.
+  (GRASS) Software, Version 8.6.0 Open Source Geospatial Foundation.
   https://grass.osgeo.org,
-  [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20083515.svg)](https://doi.org/10.5281/zenodo.20083515)
+  [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25308621.svg)](https://doi.org/10.5281/zenodo.25308621)
 
 All GRASS releases going back to GRASS Version 7.8.6 can be cited by a version
 DOI. Please refer to the 
@@ -59,17 +59,12 @@ Please replace the concept DOI 10.5281/zenodo.5176030 in the BibTeX entry by a
 specific version DOI if necessary.
 
 <pre style="background-color:#CCCCCC">
-@Manual{GRASS_GIS_software,
-    title = {Geographic Resources Analysis Support System (GRASS GIS) Software, Version 8.4},
+@Manual{GRASS_software,
+    title = {Geographic Resources Analysis Support System (GRASS) Software, Version 8.6},
     author = {{GRASS Development Team}},
     organization = {Open Source Geospatial Foundation},
     address = {USA},
-@Manual{GRASS_software,
-title = {Geographic Resources Analysis Support System (GRASS) Software, Version 8.5},
-author = {{GRASS Development Team}},
-organization = {Open Source Geospatial Foundation},
-address = {USA},
-year = {2026},
+    year = {2026},
     url = {https://grass.osgeo.org},
     doi = {10.5281/zenodo.5176030}
 }
