@@ -171,50 +171,24 @@ li.parent a {
 
 // Key numbers in news posts with the logo and five stats.
 // The logo is on top on small screens and the first cell on large ones.
+// The logo floats beside the opening paragraphs of a news post.
+.news-intro-logo {
+    float: right;
+    width: 18%;
+    max-width: 10rem;
+    margin: 0.25rem 0 2.5rem 1.5rem;
+}
+
 .news-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     margin: 2.5rem 0;
     text-align: center;
-
-    // The fifth stat is centered under the two rows of two.
-    > :last-child {
-        grid-column: 1 / -1;
-        justify-self: center;
-        width: calc(50% - 0.5rem);
-    }
+    clear: both;
 
     @include media-breakpoint-up(md) {
-        grid-template-columns: repeat(5, 1fr);
-
-        > :last-child {
-            grid-column: auto;
-            justify-self: stretch;
-            width: auto;
-        }
-    }
-
-    @include media-breakpoint-up(lg) {
-        grid-template-columns: repeat(6, 1fr);
-    }
-}
-
-.news-stats-logo {
-    grid-column: 1 / -1;
-    align-self: center;
-    padding-bottom: 1rem;
-
-    @include media-breakpoint-up(lg) {
-        grid-column: auto;
-        padding-bottom: 0;
-    }
-
-    // The logo is as tall as a stat: icon, value, and label.
-    img {
-        height: 7.75rem;
-        width: auto;
-        margin: 0;
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
@@ -275,45 +249,13 @@ li.parent a {
     }
 }
 
-@for $i from 0 through 4 {
-    .news-stats > :nth-child(#{$i + 2}) {
+@for $i from 0 through 3 {
+    .news-stats > :nth-child(#{$i + 1}) {
         --news-stat-color: #{mix(
             $gs-secondary-color,
             $gs-primary-color,
-            $i * 25%
+            $i * 33.333%
         )};
-    }
-}
-
-// Grid of links in news posts which reuses the stat boxes.
-.news-links {
-    --news-stat-color: #{$gs-secondary-alt-color};
-    display: grid;
-    // minmax(0, 1fr) keeps the columns equal when a label is one long word.
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 1.5rem 0 2rem;
-    text-align: center;
-
-    @include media-breakpoint-up(md) {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .news-stat-label {
-        overflow-wrap: anywhere;
-    }
-}
-
-.news-link-title {
-    display: block;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: $gs-secondary-color;
-
-    .news-stat:hover &,
-    .news-stat:focus-visible & {
-        color: #fff;
     }
 }
 
@@ -328,12 +270,11 @@ li.parent a {
     }
 }
 
-// The stats move out from the logo one after another when the page loads.
-// A stat starts at the logo, which is in a different place at each width.
+// The stats appear one after another when the page loads.
 @keyframes news-stat-emerge {
     from {
         opacity: 0;
-        transform: translate(var(--from-x), var(--from-y)) scale(0.4);
+        transform: scale(0.4);
     }
 
     to {
@@ -363,8 +304,8 @@ li.parent a {
     }
 }
 
-// The last stat is in place 1.65 s after the page loads.
-$news-stat-settle: 0.6s 1.8s backwards;
+// The last stat is in place 1.5 s after the page loads.
+$news-stat-settle: 0.6s 1.5s backwards;
 
 @media (prefers-reduced-motion: no-preference) {
     .news-stat-value,
@@ -376,71 +317,16 @@ $news-stat-settle: 0.6s 1.8s backwards;
         animation: news-stat-badge $news-stat-settle;
     }
 
-    .news-stats-logo {
-        position: relative;
-        z-index: 1;
-    }
-
-    .news-stats > :not(.news-stats-logo) {
-        // Two columns: move up by the rows above and in towards the center.
-        --from-x: 50%;
-        --from-y: calc(var(--row) * (-100% - 1rem) - 1rem);
+    .news-stats > * {
         animation:
             news-stat-emerge 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both,
             news-stat-fill $news-stat-settle;
-        animation-delay: calc(0.2s + var(--i) * 0.15s), 1.8s;
+        animation-delay: calc(0.2s + var(--i) * 0.15s), 1.5s;
+    }
 
-        &:nth-child(odd) {
-            --from-x: -50%;
+    @for $i from 1 through 4 {
+        .news-stats > :nth-child(#{$i}) {
+            --i: #{$i};
         }
-
-        &:last-child {
-            --from-x: 0%;
-        }
-
-        // Five columns under a centered logo.
-        @include media-breakpoint-up(md) {
-            &,
-            &:nth-child(odd),
-            &:last-child {
-                --from-x: calc((3 - var(--i)) * (100% + 1rem));
-                --from-y: calc(-100% - 2rem);
-            }
-        }
-
-        // One row with the logo on the left.
-        @include media-breakpoint-up(lg) {
-            &,
-            &:nth-child(odd),
-            &:last-child {
-                --from-x: calc(var(--i) * (-100% - 1rem));
-                --from-y: 0%;
-            }
-        }
-    }
-
-    .news-stats > :nth-child(2) {
-        --i: 1;
-        --row: 1;
-    }
-
-    .news-stats > :nth-child(3) {
-        --i: 2;
-        --row: 1;
-    }
-
-    .news-stats > :nth-child(4) {
-        --i: 3;
-        --row: 2;
-    }
-
-    .news-stats > :nth-child(5) {
-        --i: 4;
-        --row: 2;
-    }
-
-    .news-stats > :nth-child(6) {
-        --i: 5;
-        --row: 3;
     }
 }

@@ -2,36 +2,31 @@
 title: "GRASS 8.6.0 released"
 date: 2026-12-16T12:00:00-05:00
 layout: "news"
-author: Corey White and Anna Petrasova
+author: Corey White and Anna Petrášová
 ---
+
+<img src="/images/logos/grass-logo/grass-logo-gradient-transparent@2x.png"
+  alt="GRASS logo" class="news-intro-logo">
 
 GRASS 8.6.0 is a feature release with more than **770 changes** since 8.5.0. Its two main themes are faster raster processing on multiple cores and a working setup for addons and for the conda package on Windows. The release also brings improvements to the GUI, JSON output in the temporal tools, and new tools for point pattern analysis and vector geometry.
 
-A large part of this work was started this summer during the [GRASS Community Meeting](/news/2026_07_20_report_community_meeting_san_michele_2026/) in San Michele all'Adige in July and the two [Google Summer of Code projects](/news/2026_08_24_gsoc_2026_results/).
+A large part of this work was started during the [GRASS Community Meeting](/news/2026_07_20_report_community_meeting_san_michele_2026/) in San Michele all'Adige in July and the two [Google Summer of Code projects](/news/2026_08_24_gsoc_2026_results/).
 
 <div class="news-stats">
-<div class="news-stats-logo">
-<img src="/images/logos/grass-logo/grass-logo-gradient-transparent@2x.png" alt="GRASS logo">
-</div>
-<a class="news-stat" href="#more-highlights">
+<a class="news-stat" href="https://github.com/OSGeo/grass/releases/tag/8.6.0">
 <span class="news-stat-icon"><i class="fa-solid fa-code-commit" aria-hidden="true"></i></span>
 <span class="news-stat-value">770+</span>
 <span class="news-stat-label">changes since 8.5.0</span>
-</a>
-<a class="news-stat" href="#faster-processing-on-multiple-cores">
-<span class="news-stat-icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span>
-<span class="news-stat-value">8×</span>
-<span class="news-stat-label">faster on 8 threads</span>
-</a>
-<a class="news-stat" href="#scaling-and-performance">
-<span class="news-stat-icon"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
-<span class="news-stat-value">54×</span>
-<span class="news-stat-label">speedup on 64 cores</span>
 </a>
 <a class="news-stat" href="#new-addon-tools">
 <span class="news-stat-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span>
 <span class="news-stat-value">40+</span>
 <span class="news-stat-label">new addon tools</span>
+</a>
+<a class="news-stat" href="#new-tutorials">
+<span class="news-stat-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+<span class="news-stat-value">10</span>
+<span class="news-stat-label">new and translated tutorials</span>
 </a>
 <a class="news-stat" href="#contributors">
 <span class="news-stat-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
@@ -42,7 +37,7 @@ A large part of this work was started this summer during the [GRASS Community Me
 
 ## Faster processing on multiple cores
 
-**Faster than GRASS 8.5 on the same machine.** With 8 threads, the new version is up to 8 times faster than 8.5.0: [*r.param.scale*](/grass86/manuals/r.param.scale.html), [*r.sim.water*](/grass86/manuals/r.sim.water.html), and [*r.geomorphon*](/grass86/manuals/r.geomorphon.html) 7 to 8 times, [*r.resamp.stats*](/grass86/manuals/r.resamp.stats.html) 5 times, and *r.mapcalc* with `rand()` 3 times. More threads need very little extra memory, and peak memory stays well below the size of the input, also for a raster of 2 billion cells. *r.geomorphon* and *r.param.scale* were parallelized by Kaushik Raja in his Google Summer of Code project.
+**Faster than GRASS 8.5 on the same machine.** With 8 threads (`nprocs=8`), several raster tools run up to 8 times faster than in 8.5.0: [*r.param.scale*](/grass86/manuals/r.param.scale.html), [*r.sim.water*](/grass86/manuals/r.sim.water.html), and [*r.geomorphon*](/grass86/manuals/r.geomorphon.html) 7 to 8 times, [*r.resamp.stats*](/grass86/manuals/r.resamp.stats.html) 5 times, and *r.mapcalc* with `rand()` 3 times. More threads need very little extra memory, and peak memory stays well below the size of the input, also for a raster of 2 billion cells. *r.geomorphon* and *r.param.scale* were parallelized by Kaushik Raja in his Google Summer of Code project.
 
 <a id="fig-benchmark"></a>
 
@@ -50,7 +45,7 @@ A large part of this work was started this summer during the [GRASS Community Me
   src="/images/news/r_geomorphon_benchmark_threads.png"
   link="/images/news/r_geomorphon_benchmark_threads.png"
   alt="Three plots for r.geomorphon with search radii of 10, 25, and 50 cells: run time by number of threads, speedup over one thread, and peak memory. With a radius of 50 cells, the run time drops from 143 seconds on one thread to 3.5 seconds on 64 threads, a speedup of 41 times, with a peak memory of 224 MB."
-  caption="Figure 1. Run time, speedup, and peak memory of r.geomorphon by number of threads"
+  caption="Run time, speedup, and peak memory of r.geomorphon by number of threads"
   class="news-figure news-figure-wide"
 >}}
 
@@ -72,7 +67,7 @@ On a 64-core machine, the new [*v.ppa*](/grass86/manuals/v.ppa.html) runs up to 
 <h3 class="card-header text-bg-secondary h5 m-0">Performance sections in the manual</h3>
 <div class="card-body">
 
-The manuals of *r.mapcalc*, *r.param.scale*, *r.resamp.stats*, *r.geomorphon*, *r.sim.water*, *v.geometry*, and *v.ppa* now have a Performance section with a figure of run time, speedup, and memory [(Figure 1)](#fig-benchmark), and each has a benchmark script in the source code which draws the same figure.
+The manuals of *r.mapcalc*, *r.param.scale*, *r.resamp.stats*, *r.geomorphon*, *r.sim.water*, *v.geometry*, and *v.ppa* now have a Performance section with a figure of run time, speedup, and memory like [the one above](#fig-benchmark), and each has a benchmark script in the source code which draws the same figure.
 
 </div>
 </div>
@@ -123,7 +118,7 @@ Rasters linked with *r.external* are read only in the columns of the computation
 
 **Addons for OSGeo4W.** The precompiled addons for GRASS from OSGeo4W are now built and distributed by the infrastructure of the project: the CI of the addons repository compiles them, and *g.extension* downloads them from grass.osgeo.org. This way, more developers can help maintain the distribution. Thank you to Martin Landa for the many years of maintaining the wingrass server, which provided the addons until now.
 
-**Conda package on Windows.** The [conda-forge package](/news/2026_05_27_grass_on_conda_forge/) for Windows [(Figure 2)](#fig-conda-windows) is built with MSVC, and this build received many fixes. *r.in.pdal* reads point clouds correctly, the database drivers work, the tools which use OpenMP run in parallel, and *g.extension* installs addons compiled for the conda package. The MSVC build with the conda-forge libraries is now built and tested in CI with every change.
+**Conda package on Windows.** The [conda-forge package](/news/2026_05_27_grass_on_conda_forge/) for Windows is built with MSVC, and this build received many fixes. *r.in.pdal* reads point clouds correctly, the database drivers work, the tools which use OpenMP run in parallel, and *g.extension* installs addons compiled for the conda package. The MSVC build with the conda-forge libraries is now built and tested in CI with every change.
 
 <a id="fig-conda-windows"></a>
 
@@ -131,13 +126,13 @@ Rasters linked with *r.external* are read only in the columns of the computation
   src="/images/news/grass_8_6_conda_windows.webp"
   link="/images/news/grass_8_6_conda_windows.webp"
   alt="GRASS GUI on Windows with a map of population density in Raleigh, roads, and lakes, and the Data Catalog and layers on the left"
-  caption="Figure 2. GRASS installed from conda on Windows, showing population density in Raleigh, North Carolina"
+  caption="GRASS installed from conda on Windows, showing population density in Raleigh, North Carolina"
   class="news-figure"
 >}}
 
 ## GUI improvements
 
-**Jupyter notebooks.** The GUI can now [start and manage Jupyter notebooks](/grass86/manuals/wxGUI.jupyter.html) for the current project, from the *File* menu or the toolbar. A notebook opens either in the web browser, with a panel in the GUI to control the Jupyter server, or directly in the GUI as a tab next to the map display [(Figure 3)](#fig-jupyter). In the tab, new notebooks are created with the GRASS imports and the session already set up, and existing notebooks can be imported and exported. An optional welcome notebook has examples to start from. Several notebook directories can be open at the same time, each in its own tab, and the Jupyter servers stop when GRASS exits. This work was led by Linda Karlovská with Tomáš Zigo, Edouard Choinière, Anna Petrášová, and Václav Petráš.
+**Jupyter notebooks.** The GUI can now [start and manage Jupyter notebooks](/grass86/manuals/wxGUI.jupyter.html) for the current project, from the *File* menu or the toolbar. A notebook opens either in the web browser, with a panel in the GUI to control the Jupyter server, or directly in the GUI as a tab next to the map display. In the tab, new notebooks are created with the GRASS imports and the session already set up, and existing notebooks can be imported and exported. An optional welcome notebook has examples to start from. Several notebook directories can be open at the same time, each in its own tab, and the Jupyter servers stop when GRASS exits. This work was led by Linda Karlovská with Tomáš Zigo, Edouard Choinière, Anna Petrášová, and Václav Petráš.
 
 <a id="fig-jupyter"></a>
 
@@ -145,11 +140,11 @@ Rasters linked with *r.external* are read only in the columns of the computation
   src="/images/news/jupyter_integrated_mode.png"
   link="/images/news/jupyter_integrated_mode.png"
   alt="GRASS GUI with a Jupyter notebook open in a tab next to the map display"
-  caption="Figure 3. Jupyter notebook running inside the GRASS GUI in integrated mode"
+  caption="Jupyter notebook running inside the GRASS GUI in integrated mode"
   class="news-figure"
 >}}
 
-**Time series in the Data Catalog.** Space-time datasets are now listed in the Data Catalog next to raster and vector maps, with the maps they contain listed under them [(Figure 4)](#fig-datacatalog). From the context menu, datasets can be created, renamed, updated, deleted, exported, and merged, maps can be registered and unregistered, and the temporal extent and metadata can be shown. A dataset can be displayed as an animation directly from the catalog, and the animation tool is now a tab in the main window. Mapsets with many datasets are also listed much faster than before. This is the Google Summer of Code project of Saket Kumar Mall.
+**Time series in the Data Catalog.** Space-time datasets are now listed in the Data Catalog next to raster and vector maps, with the maps they contain listed under them. From the context menu, datasets can be created, renamed, updated, deleted, exported, and merged, maps can be registered and unregistered, and the temporal extent and metadata can be shown. A dataset can be displayed as an animation directly from the catalog, and the animation tool is now a tab in the main window. Mapsets with many datasets are also listed much faster than before. This is the Google Summer of Code project of Saket Kumar Mall.
 
 <a id="fig-datacatalog"></a>
 
@@ -157,7 +152,7 @@ Rasters linked with *r.external* are read only in the columns of the computation
   src="/images/news/gsoc2026_datacatalog.webp"
   link="/images/news/gsoc2026_datacatalog.webp"
   alt="GRASS GUI with space-time datasets listed in the Data Catalog and their context menu open on Display animation, the Animation Tool docked as a tab next to Map Display, and the Timeline Tool showing the dataset's time steps"
-  caption="Figure 4. Space-time datasets in the Data Catalog, with the Animation and Timeline tools"
+  caption="Space-time datasets in the Data Catalog, with the Animation and Timeline tools"
   class="news-figure"
 >}}
 **More in the Data Catalog.** Databases can be given aliases, which helps with long paths, and the paths of databases and projects can be copied. The context menu shows the projection and region of a project, and a button in the status bar shows the EPSG code of the current project.
@@ -166,9 +161,7 @@ Rasters linked with *r.external* are read only in the columns of the computation
 
 ## More highlights
 
-### New tools
-
-Two tools were added to the core:
+**New tools.** Two tools were added to the core:
 
 <div class="row row-cols-1 row-cols-md-2 g-4 my-3">
 <div class="col">
@@ -213,7 +206,7 @@ Gives direct access to vector geometry measurements such as area, perimeter, len
 
 **Coordinate reference systems and geodesy.** A new project can be created from any PROJ spatial reference ID, for example `grass -c ESRI:102022`. *r.in.gdal*, *r.external*, *v.in.ogr*, and *v.external* accept data with a compound or geographic 3D coordinate reference system when its horizontal part matches the project. Geodesic distances and areas are now computed with GeographicLib from PROJ.
 
-**Temporal framework.** *t.list*, *t.info*, *t.rast.univar*, *t.vect.db.select*, and *t.connect* have new output formats including JSON. *t.list* can list several dataset types at once and select mapsets. Connections to the temporal database are more robust, especially for mapsets which are only read. Stefan Blumentrath and Saket Kumar Mall did most of this work.
+**Temporal framework.** *t.list*, *t.info*, *t.rast.univar*, *t.vect.db.select*, and *t.connect* have new output formats including JSON. *t.list* can list several dataset types at once and select mapsets. Connections to the temporal database are more robust, especially for mapsets which are only read. Stefan Blumentrath, Saket Kumar Mall, and Anna Petrášová did most of this work.
 
 **Python API.** *grass.script* has a new *create_mapset()* function. A new [migration guide](/grass86/manuals/migration_to_grass_tools_python_api.html) shows how to move from *run_command()* to *grass.tools*, and the example notebooks now use *grass.tools*. The Python API works with every multiprocessing start method, including forkserver, the default on Linux since Python 3.14. The minimum supported Python version is now 3.11.
 
@@ -229,9 +222,9 @@ Besides the release itself, there are new sample datasets, tutorials, and addons
 
 **Sample datasets.** Three new datasets are on the [sample data page](/download/data/):
 
-- [Raleigh, North Carolina](/sampledata/raleigh_northcarolina_usa_epsg6542.zip) (33 MB), the new North Carolina sample dataset [(Figure 5)](#fig-raleigh), which several of the new tutorials use
+- [Raleigh, North Carolina](/sampledata/raleigh_northcarolina_usa_epsg6542.zip) (33 MB), the new North Carolina sample dataset, which several of the new tutorials use
 - [Flagstaff, Arizona](/sampledata/flagstaff_az_usa_epsg6341.zip) (89 MB)
-- [SECREF, Raleigh, North Carolina](/sampledata/secref_northcarolina_usa_epsg6542.zip) (24 MB), a high-resolution dataset for overland flow modeling with *r.sim.water* [(Figure 6)](#fig-secref)
+- [SECREF, Raleigh, North Carolina](/sampledata/secref_northcarolina_usa_epsg6542.zip) (24 MB), a high-resolution dataset for overland flow modeling with *r.sim.water*
 
 The Raleigh and Flagstaff datasets can also be downloaded from the GUI.
 
@@ -244,7 +237,7 @@ The Raleigh and Flagstaff datasets can also be downloaded from the GUI.
   src="/images/news/raleigh_dataset_hydrology.webp"
   link="/images/news/raleigh_dataset_hydrology.webp"
   alt="Elevation map of the Raleigh area in colors from green to brown with streams and lakes in blue and watershed boundaries as brown lines"
-  caption="Figure 5. Streams, lakes, and watershed boundaries over elevation in the new Raleigh, North Carolina sample dataset"
+  caption="Streams, lakes, and watershed boundaries over elevation in the new Raleigh, North Carolina sample dataset"
   class="news-figure"
 >}}
 
@@ -257,24 +250,16 @@ The Raleigh and Flagstaff datasets can also be downloaded from the GUI.
   src="/images/news/r_sim_water_depth_secref.webp"
   link="/images/news/r_sim_water_depth_secref.webp"
   alt="Shaded relief map of fields and facilities with simulated water depth in shades of blue, showing water collecting along flow paths, in ponds, and behind a road"
-  caption="Figure 6. Water depth simulated with r.sim.water at the SECREF site in Raleigh, NC, with infiltration estimated from soil survey data with r.soils.rosetta"
+  caption="Water depth simulated with r.sim.water at the SECREF site in Raleigh, NC, with infiltration estimated from soil survey data with r.soils.rosetta"
   class="news-figure news-figure-16x9"
 >}}
 
 </div>
 </div>
 
-**New tutorials** on [grass-tutorials.osgeo.org](https://grass-tutorials.osgeo.org/):
+<a id="new-tutorials"></a>
 
-<div class="news-inline-links">
-
-- Rajveer Bishnoi: [Basic Vector Data Analysis with GRASS](https://grass-tutorials.osgeo.org/content/tutorials/vector_analysis/vector_analysis.html), [Visibility Analysis with GRASS: Fire Lookout Towers](https://grass-tutorials.osgeo.org/content/tutorials/viewshed/visibility_analysis.html), and [Use GRASS tools in QGIS](https://grass-tutorials.osgeo.org/content/tutorials/grass_tools_in_qgis/grass_tools_in_qgis.html)
-- Anna Petrášová: [Getting data into GRASS: building the North Carolina sample dataset](https://grass-tutorials.osgeo.org/content/tutorials/import_data/import_data.html)
-- Corey White: [Estimating infiltration from soil survey data for overland flow modeling](https://grass-tutorials.osgeo.org/content/tutorials/soil_hydrology/soil_informed_overland_flow.html)
-- Brendan Harmon: [Getting started with GRASS for Conda](https://grass-tutorials.osgeo.org/content/tutorials/conda/conda-quickstart.html)
-- Eunice Villaseñor Iribe and Michael Barton: Spanish translations of the tutorials on [terrain](https://grass-tutorials.osgeo.org/content/tutorials/terrain_and_DEMs/GRASS_terrain_es.html), [thematic maps](https://grass-tutorials.osgeo.org/content/tutorials/thematic_maps/thematic_maps_es.html), [movement](https://grass-tutorials.osgeo.org/content/tutorials/modeling_movement/GRASS_movement_es.html), and [remote sensing](https://grass-tutorials.osgeo.org/content/tutorials/remote_sensing_visualization/GRASS_remotesensing_es.html)
-
-</div>
+**New tutorials.** Six new tutorials and four Spanish translations were published on [grass-tutorials.osgeo.org](https://grass-tutorials.osgeo.org/), covering vector analysis, visibility analysis, GRASS tools in QGIS, importing data, soil-informed overland flow modeling, and getting started with conda.
 
 <a id="new-addon-tools"></a>
 
@@ -336,7 +321,7 @@ The [*r.dem*](/grass86/manuals/addons/r.dem.html) toolset for DEM co-registratio
 <h3 class="card-header text-bg-secondary h5 m-0"><i class="fa-solid fa-chart-column me-2" aria-hidden="true"></i>Visualization</h3>
 <div class="card-body">
 
-[*r.barplot*](/grass86/manuals/addons/r.barplot.html) and [*r.histogram*](/grass86/manuals/addons/r.histogram.html) for plots of raster values, and [*r.anim.morph*](/grass86/manuals/addons/r.anim.morph.html) for animation frames between two rasters [(Figure 7)](#fig-anim-morph) (see the [tutorial on animating the Falls Lake drawdown](https://learning.openplains.com/content/blog/animating_water_level_change_with_r_anim_morph.html)).
+[*r.barplot*](/grass86/manuals/addons/r.barplot.html) and [*r.histogram*](/grass86/manuals/addons/r.histogram.html) for plots of raster values, and [*r.anim.morph*](/grass86/manuals/addons/r.anim.morph.html) for animation frames between two rasters (see the [tutorial on animating the Falls Lake drawdown](https://learning.openplains.com/content/blog/animating_water_level_change_with_r_anim_morph.html)).
 
 </div>
 </div>
@@ -369,7 +354,7 @@ The [*r.dem*](/grass86/manuals/addons/r.dem.html) toolset for DEM co-registratio
   aria-label="Animation of satellite images of Falls Lake, North Carolina, in which the water recedes and the lake bed is exposed along the shores"
   title="Falls Lake, North Carolina, between July 2025 and July 2026, animated with r.anim.morph from Sentinel-2 images">
 </video>
-<figcaption>Figure 7. Falls Lake drawdown animated with <em>r.anim.morph</em>. Video by <a href="https://openplains.com/">OpenPlains Inc.</a></figcaption>
+<figcaption>Falls Lake drawdown animated with <em>r.anim.morph</em>. Video by <a href="https://openplains.com/">OpenPlains Inc.</a></figcaption>
 </figure>
 
 Most of the new tools were written by Corey White, Paulo van Breugel, and Andy Wickert. Luca Delucchi, Alen Mangafić, Tomaž Žagar, Stefan Blumentrath, Huidae Cho, and Hamish Bowman contributed the others.
@@ -386,13 +371,11 @@ The top code contributors, by commit count, were Václav Petráš, Edouard Choin
   src="/images/news/grass_8_6_release_meeting.webp"
   link="/images/news/grass_8_6_release_meeting.webp"
   alt="Five people smiling in the windows of a video call"
-  caption="Figure 8. GRASS 8.6.0 release meeting: Markus Neteler, Václav Petráš, Anna Petrášová, Nicklas Larsson, and Edouard Choinière"
+  caption="GRASS 8.6.0 release meeting: Markus Neteler, Václav Petráš, Anna Petrášová, Nicklas Larsson, and Edouard Choinière"
   class="news-figure"
 >}}
 
 Commit counts do not show the work of reviewers. Every change in GRASS is reviewed by another person before it is merged. Reviewers read and test the code, find problems before they reach users, and guide new contributors through their first changes, which takes time they could spend on their own work. In this release cycle, many reviews were assisted by AI tools, which reviewers used to examine changes more thoroughly, while the judgment and the decision to merge remained with the reviewer. Most reviews for this release were done by Edouard Choinière, Anna Petrášová, Václav Petráš, Nicklas Larsson, and Stefan Blumentrath.
-
-The website changed a lot since 8.5.0 too. It now uses Bootstrap 5 and no longer needs jQuery, the [download](/download/) and [learn](/learn/) pages were redesigned, and a [community map](/about/community-map/) was added. Mobile layout and accessibility were improved. Most contributions to the website were made by Corey White, Anna Petrášová, Václav Petráš, Edouard Choinière, Markus Neteler, and Verónica Andreo.
 
 Translations continue in [Weblate](https://weblate.osgeo.org/projects/grass-gis/), which automatically opens pull requests with translated chunks. Thank you to the translators in every language for your ongoing contributions.
 
@@ -401,9 +384,9 @@ Translations continue in [Weblate](https://weblate.osgeo.org/projects/grass-gis/
 <div id="fig-community-meeting" class="row">
 <div class="col-md-7">
 
-Many of the people behind this release contribute to GRASS without any dedicated financial support. Donations and sponsorships help sustain that work and bring contributors together in person, as at this year's Community Meeting [(Figure 9)](#fig-community-meeting).
+Many of the people behind this release contribute to GRASS without any dedicated financial support. Donations and sponsorships help sustain that work and bring contributors together in person, as at this year's Community Meeting.
 
-Thank you to everyone who supported GRASS financially during this release cycle, from individual donors to corporate and institutional sponsors.
+Thank you to everyone who [supported GRASS financially](/contribute/sponsoring/) during this release cycle.
 
 GRASS is a [NumFOCUS Fiscally Sponsored Project](https://numfocus.org/sponsored-projects) and an OSGeo Project. If you would like to help, you can [**donate to GRASS through NumFOCUS**](https://numfocus.org/donate-to-grass) or learn about other ways to contribute on our [sponsoring page](/contribute/sponsoring/).
 
@@ -413,10 +396,10 @@ GRASS is a [NumFOCUS Fiscally Sponsored Project](https://numfocus.org/sponsored-
 <div class="col-md-5">
 
 {{< figure
-  src="/images/news/grass_community_meeting_20260715.webp"
-  link="/images/news/grass_community_meeting_20260715.webp"
-  alt="Thirteen GRASS contributors, most in GRASS t-shirts, standing and sitting on a low stone wall in front of vineyards and green hills"
-  caption="Figure 9. GRASS Community Meeting in San Michele all'Adige, July 2026"
+  src="/images/news/grass_community_meeting_20260716_work.webp"
+  link="/images/news/grass_community_meeting_20260716_work.webp"
+  alt="Smiling GRASS contributors, several in GRASS t-shirts and a GRASS cap, working on laptops at long tables in a meeting room"
+  caption="GRASS Community Meeting in San Michele all'Adige, July 2026"
   class="news-figure mt-0"
 >}}
 
@@ -425,40 +408,22 @@ GRASS is a [NumFOCUS Fiscally Sponsored Project](https://numfocus.org/sponsored-
 
 ## Software download
 
-**Packages and installers**
+GRASS 8.6.0 is already available for Windows, macOS, and Linux from [conda-forge](https://anaconda.org/conda-forge/grass):
 
-<div class="news-links">
-<a class="news-stat" href="/download/#windows">
-<span class="news-stat-icon"><i class="fa-brands fa-windows" aria-hidden="true"></i></span>
-<span class="news-link-title">Windows</span>
-<span class="news-stat-label">OSGeo4W installer</span>
-</a>
-<a class="news-stat" href="/download/#mac">
-<span class="news-stat-icon"><i class="fa-brands fa-apple" aria-hidden="true"></i></span>
-<span class="news-link-title">macOS</span>
-<span class="news-stat-label">Installers and MacPorts</span>
-</a>
-<a class="news-stat" href="/download/#linux">
-<span class="news-stat-icon"><i class="fa-brands fa-linux" aria-hidden="true"></i></span>
-<span class="news-link-title">Linux</span>
-<span class="news-stat-label">Packages for your distribution</span>
-</a>
-<a class="news-stat" href="/download/#conda">
-<span class="news-stat-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
-<span class="news-link-title">conda</span>
-<span class="news-stat-label">Windows, macOS, and Linux</span>
-</a>
-</div>
+```bash
+conda install -c conda-forge grass
+```
+
+See the [conda instructions](/download/#conda) for creating a new environment. The OSGeo4W installer for Windows, the macOS installers, and the Linux distribution packages will follow as their packagers update them. Watch the [download page](/download/) for the latest options.
 
 **Source code and more**
 
 <ul class="list-unstyled ms-0 news-inline-links news-icon-list">
 <li><i class="fa-brands fa-github fa-fw me-2 grass-green-dark" aria-hidden="true"></i>Source code on <a href="https://github.com/OSGeo/grass/releases/tag/8.6.0">GitHub</a> or <a href="/grass86/source/">grass.osgeo.org</a></li>
-<li><i class="fa-solid fa-rocket fa-fw me-2 grass-green-dark" aria-hidden="true"></i><a href="https://mybinder.org/v2/gh/OSGeo/grass/8.6.0?urlpath=lab%2Ftree%2Fdoc%2Fexamples%2Fnotebooks%2Fjupyter_example.ipynb">Explore and try in Binder</a></li>
 <li><i class="fa-solid fa-quote-right fa-fw me-2 grass-green-dark" aria-hidden="true"></i>Cite this release: DOI <a href="https://doi.org/10.5281/zenodo.25308621">10.5281/zenodo.25308621</a></li>
 <li><i class="fa-solid fa-comments fa-fw me-2 grass-green-dark" aria-hidden="true"></i><a href="/about/community/">Get in touch with us</a></li>
 </ul>
 
 ---
 
-*This post was prepared by Corey White and Anna Petrasova on behalf of the GRASS community. The release itself is the work of a broad community of contributors, many of them acknowledged above, and many more visible on [GitHub](https://github.com/OSGeo/grass/graphs/contributors?from=5%2F8%2F2026&to=12%2F16%2F2026) and other places.*
+*This post was prepared by Corey White and Anna Petrášová on behalf of the GRASS community. The release itself is the work of a broad community of contributors, many of them acknowledged above, and many more visible on [GitHub](https://github.com/OSGeo/grass/graphs/contributors?from=5%2F8%2F2026&to=12%2F16%2F2026) and other places.*
