@@ -5,9 +5,6 @@ layout: "news"
 author: Corey White and Anna Petrášová
 ---
 
-<img src="/images/logos/grass-logo/grass-logo-gradient-transparent@2x.png"
-  alt="GRASS logo" class="news-intro-logo">
-
 GRASS 8.6.0 is a feature release with more than **770 changes** since 8.5.0. Its two main themes are faster raster processing on multiple cores and a working setup for addons and for the conda package on Windows. The release also brings improvements to the GUI, JSON output in the temporal tools, and new tools for point pattern analysis and vector geometry.
 
 A large part of this work was started during the [GRASS Community Meeting](/news/2026_07_20_report_community_meeting_san_michele_2026/) in San Michele all'Adige in July and the two [Google Summer of Code projects](/news/2026_08_24_gsoc_2026_results/).

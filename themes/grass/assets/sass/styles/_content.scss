@@ -169,23 +169,13 @@ li.parent a {
     object-position: center 55%;
 }
 
-// Key numbers in news posts with the logo and five stats.
-// The logo is on top on small screens and the first cell on large ones.
-// The logo floats beside the opening paragraphs of a news post.
-.news-intro-logo {
-    float: right;
-    width: 18%;
-    max-width: 10rem;
-    margin: 0.25rem 0 2.5rem 1.5rem;
-}
-
+// Key numbers in news posts.
 .news-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
     margin: 2.5rem 0;
     text-align: center;
-    clear: both;
 
     @include media-breakpoint-up(md) {
         grid-template-columns: repeat(4, 1fr);
