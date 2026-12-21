@@ -8,7 +8,7 @@ build:
 
 ## Download GRASS for macOS
 
-{{< grass-download os="macOS" url="https://cmbarton.github.io/grass-mac/download/" >}}
+{{< grass-download os="macOS" url="https://cmbarton.github.io/grass-mac/download/" version="8.5.0" >}}
 
 Find GRASS binary installers for current, legacy, and preview releases on
 [GRASS for the Mac](https://cmbarton.github.io/grass-mac/download/).

@@ -1,17 +1,17 @@
 {
-    "current_version": "8.5.0",
-    "current_version_short": "8.5",
-    "current_version_underscore": "8_5",
-    "current_version_nodots": "85",
-    "legacy_version": "8.4.2",
-    "legacy_version_short": "8.4",
-    "legacy_version_underscore": "8_4",
-    "legacy_version_nodots": "84",
-    "preview_version": "8.6.0",
-    "preview_version_short": "8.6",
-    "preview_version_underscore": "8_6",
-    "preview_version_nodots": "86",
-    "release_notes": "https://github.com/OSGeo/grass/releases/tag/8.5.0",
+    "current_version": "8.6.0",
+    "current_version_short": "8.6",
+    "current_version_underscore": "8_6",
+    "current_version_nodots": "86",
+    "legacy_version": "8.5.0",
+    "legacy_version_short": "8.5",
+    "legacy_version_underscore": "8_5",
+    "legacy_version_nodots": "85",
+    "preview_version": "8.7.0",
+    "preview_version_short": "8.7",
+    "preview_version_underscore": "8_7",
+    "preview_version_nodots": "87",
+    "release_notes": "https://github.com/OSGeo/grass/releases/tag/8.6.0",
     "install_wiki_url": "https://grasswiki.osgeo.org/wiki/Installation_Guide#OSGeo4W_installer",
     "linux_binaries_url": "https://download.osgeo.org/grass",
     "windows_binaries_url": "https://download.osgeo.org/osgeo4w/",
@@ -67,13 +67,13 @@
                     "pre_install": [
                         {
                             "id": "generic_64_bit_comment_1",
-                            "text": "Download the latest weekly GRASS binary snapshot from https://grass.osgeo.org/grass85/binary/linux/snapshot/ and make it executable:",
+                            "text": "Download the latest weekly GRASS binary snapshot from https://grass.osgeo.org/grass86/binary/linux/snapshot/ and make it executable:",
                             "code": "chmod +x grass-*-x86_64-pc-linux-gnu-*-install.sh"
                         }
                     ],
                     "code": "sh grass-*-x86_64-pc-linux-gnu-*-install.sh",
                     "url": {
-                        "href": "https://grass.osgeo.org/grass85/binary/linux/snapshot/",
+                        "href": "https://grass.osgeo.org/grass86/binary/linux/snapshot/",
                         "label": "snapshots"
                     }
                 },
@@ -178,22 +178,22 @@
                 "alpine": {
                     "id": "alpine",
                     "title": "Alpine based (233 MB, with Python 3 and PDAL)",
-                    "code": "docker pull osgeo/grass-gis:releasebranch_8_5-alpine"
+                    "code": "docker pull osgeo/grass-gis:releasebranch_8_6-alpine"
                 },
                 "debian": {
                     "id": "debian",
                     "title": "Debian based (1.2 GB, with Python 3 and PDAL)",
-                    "code": "docker pull osgeo/grass-gis:releasebranch_8_5-debian"
+                    "code": "docker pull osgeo/grass-gis:releasebranch_8_6-debian"
                 },
                 "ubuntu": {
                     "id": "ubuntu",
                     "title": "Ubuntu based (1.2 GB, with Python 3 and PDAL)",
-                    "code": "docker pull osgeo/grass-gis:releasebranch_8_5-ubuntu"
+                    "code": "docker pull osgeo/grass-gis:releasebranch_8_6-ubuntu"
                 },
                 "wxPython": {
                     "id": "wxPython",
                     "title": "Ubuntu based (1.3 GB, with wxPython, Python 3 and PDAL)",
-                    "code": "docker pull osgeo/grass-gis:releasebranch_8_5-ubuntu_wxgui"
+                    "code": "docker pull osgeo/grass-gis:releasebranch_8_6-ubuntu_wxgui"
                 }
             },
             "preview_installers": {
