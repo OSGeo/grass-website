@@ -411,7 +411,7 @@ GRASS 8.6.0 is already available for Windows, macOS, and Linux from [conda-forge
 conda install -c conda-forge grass
 ```
 
-See the [conda instructions](/download/#conda) for creating a new environment. The OSGeo4W installer for Windows, the macOS installers, and the Linux distribution packages will follow as their packagers update them. Watch the [download page](/download/) for the latest options.
+See the [conda instructions](/download/#conda) for creating a new environment. On Windows, GRASS 8.6.0 is also available from the [OSGeo4W installer](/download/#windows). The macOS installers and the Linux distribution packages will follow as their packagers update them. Watch the [download page](/download/) for the latest options.
 
 **Source code and more**
 

@@ -2,11 +2,14 @@
        grass-download os="Windows" data="windows"
        With a "url" argument a single download button is rendered instead of
        the binaries dropdown:
-       grass-download os="macOS" url="https://..." */ -}}
+       grass-download os="macOS" url="https://..."
+       A "version" argument overrides the current version shown on the button,
+       for an OS whose packages have not been updated yet:
+       grass-download os="macOS" url="https://..." version="8.5.0" */ -}}
 {{- $grass := hugo.Data.grass -}}
 {{- $args := dict
     "os" (.Get "os")
-    "version" $grass.current_version
+    "version" (.Get "version" | default $grass.current_version)
     "url" (.Get "url")
 -}}
 {{- if not (.Get "url") -}}
