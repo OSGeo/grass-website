@@ -1,4 +1,5 @@
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+{{- $news := first 15 ((where site.RegularPages "Section" "news").ByDate.Reverse) -}}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>{{ if eq  .Title  .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{.}} on {{ end }}{{ .Site.Title }}{{ end }}</title>
@@ -7,12 +8,12 @@
     <generator>Hugo -- gohugo.io</generator>{{ with .Site.Language.Locale }}
     <language>{{.}}</language>{{end}}{{ with .Site.Params.author.contact }}
     <webMaster>{{.}}{{ with $.Site.Params.author.name }} ({{.}}){{end}}</webMaster>{{end}}{{ with .Site.Copyright }}
-    <copyright>{{ replace . "{year}" (now.Format "2006") | safeHTML }}</copyright>{{end}}{{ if not .Date.IsZero }}
-    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
+    <copyright>{{ replace . "{year}" (now.Format "2006") | safeHTML }}</copyright>{{end}}{{ $lastBuildDate := .Date }}{{ if gt (len $news) 0 }}{{ $lastBuildDate = (index $news 0).Date }}{{ end }}{{ if not $lastBuildDate.IsZero }}
+    <lastBuildDate>{{ $lastBuildDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
     {{ with .OutputFormats.Get "RSS" }}
 	{{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{ end }}
-    {{ range first 15 (where site.RegularPages "Section" "news") }}
+    {{ range $news }}
     <item>
       <title>{{ .Title }}</title>
       <link>{{ .Permalink }}</link>
